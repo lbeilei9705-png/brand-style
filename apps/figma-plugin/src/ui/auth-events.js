@@ -28,6 +28,7 @@
         shapeArchitectureId = "";
         selectedOperationScenarioId = "";
         clearScenarioAgentDraft();
+        refreshCustomSelects();
         messageInput.value = "";
         resizeMessageInput();
         selectionBar.textContent = "正在读取当前选区...";

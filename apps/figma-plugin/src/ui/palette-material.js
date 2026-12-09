@@ -348,6 +348,7 @@
         agentSelect.value = "";
         colorPaletteSelect.value = "";
         shapeArchitectureSelect.value = "";
+        refreshCustomSelects();
         materialPanel.classList.remove("open");
         closePalettePanel();
         renderPaletteInlineEditor({ resetColors: true });

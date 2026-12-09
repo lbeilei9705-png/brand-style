@@ -134,6 +134,7 @@
 
           colorPaletteId = colorPaletteSelect.value;
           shapeArchitectureId = shapeArchitectureSelect.value;
+          refreshCustomSelects();
           renderPaletteInlineEditor();
           renderMaterialPanel();
           updateRunState();

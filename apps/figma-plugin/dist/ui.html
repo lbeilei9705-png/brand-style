@@ -1826,6 +1826,92 @@
       .free-mix-row > .multi-select-wrap {
         width: 100%;
         min-width: 0;
+
+      .enhanced-select-wrap {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+      }
+
+      .enhanced-select-source {
+        display: none !important;
+      }
+
+      .enhanced-select-button {
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
+        text-align: left;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .enhanced-select-panel {
+        position: absolute;
+        z-index: 80;
+        top: calc(100% + 5px);
+        left: 0;
+        display: none;
+        width: max(100%, 150px);
+        max-width: min(250px, calc(100vw - 28px));
+        max-height: 230px;
+        overflow: auto;
+        border: 1px solid var(--plugin-card-border, #d9dce3);
+        border-radius: 14px;
+        padding: 5px;
+        background: #ffffff;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+      }
+
+      .enhanced-select-panel.open {
+        display: grid;
+        gap: 2px;
+      }
+
+      .enhanced-select-option {
+        position: relative;
+        width: 100%;
+        min-height: 30px;
+        border: 0;
+        border-radius: 9px;
+        padding: 6px 9px 6px 28px;
+        background: transparent;
+        color: var(--plugin-text, #1f2937);
+        font: inherit;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.35;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .enhanced-select-option:hover,
+      .enhanced-select-option:focus-visible {
+        outline: none;
+        background: #eef4ff;
+      }
+
+      .enhanced-select-option.selected {
+        background: #e8f1ff;
+        color: #0b63ce;
+      }
+
+      .enhanced-select-option.selected::before {
+        position: absolute;
+        left: 10px;
+        content: "✓";
+        font-weight: 800;
+      }
+
+      .enhanced-select-option:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+
+      .free-mix-row > .enhanced-select-wrap {
+        width: 100%;
+        min-width: 0;
+      }
       }
 
       .legal-links button {
@@ -2196,9 +2282,17 @@
               <span class="tooltip-trigger" tabindex="0" data-tooltip="形状、配色、材质可以单独选择，像积木一样自由组合。">?</span>
             </div>
             <div class="free-mix-row">
-              <select id="shape-architecture-select" class="control-select" title="自由搭配：形状"></select>
+              <div class="enhanced-select-wrap">
+                <select id="shape-architecture-select" class="enhanced-select-source" tabindex="-1" aria-hidden="true"></select>
+                <button class="control-select enhanced-select-button" type="button" data-select-target="shape-architecture-select" title="自由搭配：形状"></button>
+                <div class="enhanced-select-panel" data-select-panel="shape-architecture-select" role="listbox"></div>
+              </div>
               <div class="palette-select-wrap">
-                <select id="color-palette-select" class="control-select" title="自由搭配：配色方案"></select>
+                <div class="enhanced-select-wrap">
+                  <select id="color-palette-select" class="enhanced-select-source" tabindex="-1" aria-hidden="true"></select>
+                  <button class="control-select enhanced-select-button" type="button" data-select-target="color-palette-select" title="自由搭配：配色方案"></button>
+                  <div class="enhanced-select-panel" data-select-panel="color-palette-select" role="listbox"></div>
+                </div>
                 <div id="palette-inline-editor" class="palette-inline-editor" hidden>
                   <div id="palette-swatch-row" class="palette-swatch-row"></div>
                   <div id="palette-editor-panel" class="palette-editor-panel">
@@ -2218,7 +2312,11 @@
               <span>品牌预设</span>
               <span class="tooltip-trigger" tabindex="0" data-tooltip="品牌预设是已经搭好的整体视觉方案，可直接套用，也可以再用上方选项微调。">?</span>
             </div>
-            <select id="agent-select" class="control-select" title="选择品牌预设"></select>
+            <div class="enhanced-select-wrap">
+              <select id="agent-select" class="enhanced-select-source" tabindex="-1" aria-hidden="true"></select>
+              <button class="control-select enhanced-select-button" type="button" data-select-target="agent-select" title="选择品牌预设"></button>
+              <div class="enhanced-select-panel" data-select-panel="agent-select" role="listbox"></div>
+            </div>
           </div>
         </div>
 
@@ -2288,7 +2386,7 @@
       </div>
     </section>
 
-    <script>const pluginBuild = Object.freeze({"version":"1.0.0","commit":"f465ec9"});
+    <script>const pluginBuild = Object.freeze({"version":"1.0.0","commit":"10004b6"});
       const apiBase = "https://brand-style.fintopia-social-media-ads-tools.tech";
       const defaultModelId = "nano-banana-pro";
       const modelSelect = document.querySelector("#model-select");
@@ -3931,6 +4029,7 @@
         agentSelect.value = "";
         colorPaletteSelect.value = "";
         shapeArchitectureSelect.value = "";
+        refreshCustomSelects();
         materialPanel.classList.remove("open");
         closePalettePanel();
         renderPaletteInlineEditor({ resetColors: true });
@@ -3938,6 +4037,95 @@
         updateRunState();
       }
 
+
+      const customSelectIds = [
+        "shape-architecture-select",
+        "color-palette-select",
+        "agent-select",
+      ];
+
+      function closeCustomSelects(exceptId = "") {
+        for (const id of customSelectIds) {
+          if (id !== exceptId) {
+            document.querySelector(`[data-select-panel="${id}"]`)?.classList.remove("open");
+            document.querySelector(`[data-select-target="${id}"]`)?.setAttribute("aria-expanded", "false");
+          }
+        }
+      }
+
+      function renderCustomSelect(select) {
+        const button = document.querySelector(`[data-select-target="${select.id}"]`);
+        const panel = document.querySelector(`[data-select-panel="${select.id}"]`);
+
+        if (!button || !panel) {
+          return;
+        }
+
+        const selectedOption = select.selectedOptions[0] || select.options[0];
+        button.textContent = selectedOption?.textContent || "暂无可选项";
+        button.disabled = select.disabled || !select.options.length;
+        button.setAttribute("aria-haspopup", "listbox");
+        button.setAttribute("aria-expanded", panel.classList.contains("open") ? "true" : "false");
+        panel.innerHTML = "";
+
+        for (const option of select.options) {
+          const item = document.createElement("button");
+          item.type = "button";
+          item.className = `enhanced-select-option${option.value === select.value ? " selected" : ""}`;
+          item.textContent = option.textContent;
+          item.dataset.value = option.value;
+          item.setAttribute("role", "option");
+          item.setAttribute("aria-selected", option.value === select.value ? "true" : "false");
+          item.disabled = option.disabled;
+          item.addEventListener("click", (event) => {
+            event.stopPropagation();
+            select.value = option.value;
+            panel.classList.remove("open");
+            button.setAttribute("aria-expanded", "false");
+            select.dispatchEvent(new Event("change", { bubbles: true }));
+            renderCustomSelect(select);
+          });
+          panel.appendChild(item);
+        }
+      }
+
+      function refreshCustomSelects() {
+        for (const id of customSelectIds) {
+          const select = document.querySelector(`#${id}`);
+          if (select) renderCustomSelect(select);
+        }
+      }
+
+      function initializeCustomSelects() {
+        for (const id of customSelectIds) {
+          const select = document.querySelector(`#${id}`);
+          const button = document.querySelector(`[data-select-target="${id}"]`);
+          const panel = document.querySelector(`[data-select-panel="${id}"]`);
+
+          if (!select || !button || !panel) {
+            continue;
+          }
+
+          button.addEventListener("click", (event) => {
+            event.stopPropagation();
+            const shouldOpen = !panel.classList.contains("open");
+            materialPanel.classList.remove("open");
+            closePalettePanel();
+            closeCustomSelects(shouldOpen ? id : "");
+            panel.classList.toggle("open", shouldOpen);
+            button.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+          });
+          select.addEventListener("change", () => renderCustomSelect(select));
+          new MutationObserver(() => renderCustomSelect(select)).observe(select, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+          });
+          renderCustomSelect(select);
+        }
+
+        document.addEventListener("click", () => closeCustomSelects());
+      }
       function getScenarioAgentFromContent(content) {
         const trimmed = content.trim();
 
@@ -4519,6 +4707,7 @@
 
           colorPaletteId = colorPaletteSelect.value;
           shapeArchitectureId = shapeArchitectureSelect.value;
+          refreshCustomSelects();
           renderPaletteInlineEditor();
           renderMaterialPanel();
           updateRunState();
@@ -5015,6 +5204,7 @@
         shapeArchitectureId = "";
         selectedOperationScenarioId = "";
         clearScenarioAgentDraft();
+        refreshCustomSelects();
         messageInput.value = "";
         resizeMessageInput();
         selectionBar.textContent = "正在读取当前选区...";
@@ -5108,6 +5298,8 @@
         }
       }
 
+      initializeCustomSelects();
+
       memberLoginForm.addEventListener("submit", (event) => {
         event.preventDefault();
         submitMemberLogin();
@@ -5146,6 +5338,7 @@
       agentSelect.addEventListener("change", updateRunState);
       materialSelectButton.addEventListener("click", async () => {
         await loadConfig();
+        closeCustomSelects();
         cancelMaterialPanelAutoClose();
         closePalettePanel();
         materialPanel.classList.toggle("open");

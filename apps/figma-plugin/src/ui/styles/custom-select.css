@@ -1,0 +1,86 @@
+
+      .enhanced-select-wrap {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+      }
+
+      .enhanced-select-source {
+        display: none !important;
+      }
+
+      .enhanced-select-button {
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
+        text-align: left;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .enhanced-select-panel {
+        position: absolute;
+        z-index: 80;
+        top: calc(100% + 5px);
+        left: 0;
+        display: none;
+        width: max(100%, 150px);
+        max-width: min(250px, calc(100vw - 28px));
+        max-height: 230px;
+        overflow: auto;
+        border: 1px solid var(--plugin-card-border, #d9dce3);
+        border-radius: 14px;
+        padding: 5px;
+        background: #ffffff;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+      }
+
+      .enhanced-select-panel.open {
+        display: grid;
+        gap: 2px;
+      }
+
+      .enhanced-select-option {
+        position: relative;
+        width: 100%;
+        min-height: 30px;
+        border: 0;
+        border-radius: 9px;
+        padding: 6px 9px 6px 28px;
+        background: transparent;
+        color: var(--plugin-text, #1f2937);
+        font: inherit;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.35;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .enhanced-select-option:hover,
+      .enhanced-select-option:focus-visible {
+        outline: none;
+        background: #eef4ff;
+      }
+
+      .enhanced-select-option.selected {
+        background: #e8f1ff;
+        color: #0b63ce;
+      }
+
+      .enhanced-select-option.selected::before {
+        position: absolute;
+        left: 10px;
+        content: "✓";
+        font-weight: 800;
+      }
+
+      .enhanced-select-option:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+
+      .free-mix-row > .enhanced-select-wrap {
+        width: 100%;
+        min-width: 0;
+      }

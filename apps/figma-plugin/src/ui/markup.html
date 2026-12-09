@@ -12,9 +12,17 @@
               <span class="tooltip-trigger" tabindex="0" data-tooltip="形状、配色、材质可以单独选择，像积木一样自由组合。">?</span>
             </div>
             <div class="free-mix-row">
-              <select id="shape-architecture-select" class="control-select" title="自由搭配：形状"></select>
+              <div class="enhanced-select-wrap">
+                <select id="shape-architecture-select" class="enhanced-select-source" tabindex="-1" aria-hidden="true"></select>
+                <button class="control-select enhanced-select-button" type="button" data-select-target="shape-architecture-select" title="自由搭配：形状"></button>
+                <div class="enhanced-select-panel" data-select-panel="shape-architecture-select" role="listbox"></div>
+              </div>
               <div class="palette-select-wrap">
-                <select id="color-palette-select" class="control-select" title="自由搭配：配色方案"></select>
+                <div class="enhanced-select-wrap">
+                  <select id="color-palette-select" class="enhanced-select-source" tabindex="-1" aria-hidden="true"></select>
+                  <button class="control-select enhanced-select-button" type="button" data-select-target="color-palette-select" title="自由搭配：配色方案"></button>
+                  <div class="enhanced-select-panel" data-select-panel="color-palette-select" role="listbox"></div>
+                </div>
                 <div id="palette-inline-editor" class="palette-inline-editor" hidden>
                   <div id="palette-swatch-row" class="palette-swatch-row"></div>
                   <div id="palette-editor-panel" class="palette-editor-panel">
@@ -34,7 +42,11 @@
               <span>品牌预设</span>
               <span class="tooltip-trigger" tabindex="0" data-tooltip="品牌预设是已经搭好的整体视觉方案，可直接套用，也可以再用上方选项微调。">?</span>
             </div>
-            <select id="agent-select" class="control-select" title="选择品牌预设"></select>
+            <div class="enhanced-select-wrap">
+              <select id="agent-select" class="enhanced-select-source" tabindex="-1" aria-hidden="true"></select>
+              <button class="control-select enhanced-select-button" type="button" data-select-target="agent-select" title="选择品牌预设"></button>
+              <div class="enhanced-select-panel" data-select-panel="agent-select" role="listbox"></div>
+            </div>
           </div>
         </div>
 

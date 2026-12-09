@@ -15,6 +15,8 @@
         }
       }
 
+      initializeCustomSelects();
+
       memberLoginForm.addEventListener("submit", (event) => {
         event.preventDefault();
         submitMemberLogin();
@@ -53,6 +55,7 @@
       agentSelect.addEventListener("change", updateRunState);
       materialSelectButton.addEventListener("click", async () => {
         await loadConfig();
+        closeCustomSelects();
         cancelMaterialPanelAutoClose();
         closePalettePanel();
         materialPanel.classList.toggle("open");

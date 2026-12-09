@@ -92,6 +92,8 @@ const requiredUiProtocol = [
   "await loadConfig({ force: true })",
   "openNativeSelectOnFirstPointer(event)",
   "select.showPicker()",
+  "initializeCustomSelects()",
+  "enhanced-select-panel",
   "shouldMergeScenarioAgentWithStyle",
   "semanticPlanId: shouldMergeScenarioDraft",
   "isPanelInteractionActive(materialPanel, materialSelectButton)",

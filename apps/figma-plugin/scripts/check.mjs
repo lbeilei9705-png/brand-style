@@ -87,6 +87,9 @@ const requiredUiProtocol = [
   "const activeGenerations = new Map()",
   "activeGenerations.set(generationId, generationController)",
   "activeGenerationCount: activeGenerations.size",
+  "let configLoadPromise = null",
+  "return configLoadPromise",
+  "await loadConfig({ force: true })",
   "shouldMergeScenarioAgentWithStyle",
   "semanticPlanId: shouldMergeScenarioDraft",
   "isPanelInteractionActive(materialPanel, materialSelectButton)",
@@ -104,6 +107,9 @@ for (const snippet of requiredUiProtocol) {
 }
 if (ui.includes('onclick="submitMemberLogin') || ui.includes('onsubmit="submitMemberLogin')) {
   throw new Error("Member login must not depend on inline event handlers.");
+}
+if (ui.includes('addEventListener("focus", loadConfig)')) {
+  throw new Error("Config reload must not rebuild a select while its first-click interaction is active.");
 }
 
 const stateIndex = ui.indexOf('const apiBase = "');

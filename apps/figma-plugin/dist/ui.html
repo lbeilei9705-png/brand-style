@@ -2288,7 +2288,7 @@
       </div>
     </section>
 
-    <script>const pluginBuild = Object.freeze({"version":"1.0.0","commit":"a1f3e60"});
+    <script>const pluginBuild = Object.freeze({"version":"1.0.0","commit":"5e84324"});
       const apiBase = "https://brand-style.fintopia-social-media-ads-tools.tech";
       const defaultModelId = "nano-banana-pro";
       const modelSelect = document.querySelector("#model-select");
@@ -2346,7 +2346,8 @@
       let shapeArchitectureId = "";
       let scenarioAgentDraft = null;
       let isSending = false;
-      let isLoadingConfig = false;
+      let hasLoadedConfig = false;
+      let configLoadPromise = null;
       let activeConversationId = null;
       let activeConversationPromise = null;
       let activeGenerationController = null;
@@ -4382,12 +4383,26 @@
         }
       }
 
-      async function loadConfig() {
-        if (isLoadingConfig) {
+      async function loadConfig({ force = false } = {}) {
+        if (configLoadPromise) {
+          return configLoadPromise;
+        }
+
+        if (hasLoadedConfig && !force) {
           return;
         }
 
-        isLoadingConfig = true;
+        configLoadPromise = loadConfigFromApi();
+
+        try {
+          await configLoadPromise;
+          hasLoadedConfig = true;
+        } finally {
+          configLoadPromise = null;
+        }
+      }
+
+      async function loadConfigFromApi() {
         trackEvent("config_load_start");
         const selectedModelId = modelSelect.value;
         const selectedAgentId = agentSelect.value;
@@ -4515,8 +4530,6 @@
         } catch (error) {
           trackEvent("config_load_fail", { issueId: ensureIssueId(error), requestId: error?.requestId });
           throw error;
-        } finally {
-          isLoadingConfig = false;
         }
       }
 
@@ -4974,7 +4987,7 @@
       });
 
       document.querySelector("#new-chat-button").addEventListener("click", async () => {
-        await loadConfig();
+        await loadConfig({ force: true });
         const conversationIdToDelete = activeConversationId;
         activeConversationId = null;
 
@@ -5061,7 +5074,7 @@
           trackEvent("login_success");
 
           try {
-            await loadConfig();
+            await loadConfig({ force: true });
           } catch (loadError) {
             addMessage("system", getReadableError(loadError));
           }
@@ -5114,8 +5127,6 @@
         showMemberLogin("已清除本机登录信息；后台成员权限仍保持有效。");
       });
 
-      modelSelect.addEventListener("focus", loadConfig);
-      agentSelect.addEventListener("focus", loadConfig);
       agentSelect.addEventListener("change", updateRunState);
       materialSelectButton.addEventListener("click", async () => {
         await loadConfig();
@@ -5135,10 +5146,7 @@
         rememberPointerPosition(event);
         scheduleMaterialPanelAutoClose();
       });
-      colorPaletteSelect.addEventListener("focus", async () => {
-        await loadConfig();
-        openPalettePanel();
-      });
+      colorPaletteSelect.addEventListener("focus", openPalettePanel);
       paletteSelectWrap.addEventListener("mouseenter", () => {
         cancelPalettePanelAutoClose();
         openPalettePanel();
@@ -5199,7 +5207,6 @@
           schedulePalettePanelAutoClose();
         }
       });
-      shapeArchitectureSelect.addEventListener("focus", loadConfig);
       shapeArchitectureSelect.addEventListener("change", () => {
         shapeArchitectureId = shapeArchitectureSelect.value;
       });

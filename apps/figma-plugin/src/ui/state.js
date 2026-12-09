@@ -56,7 +56,8 @@
       let shapeArchitectureId = "";
       let scenarioAgentDraft = null;
       let isSending = false;
-      let isLoadingConfig = false;
+      let hasLoadedConfig = false;
+      let configLoadPromise = null;
       let activeConversationId = null;
       let activeConversationPromise = null;
       let activeGenerationController = null;

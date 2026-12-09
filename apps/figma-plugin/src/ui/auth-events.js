@@ -1,6 +1,6 @@
 
       document.querySelector("#new-chat-button").addEventListener("click", async () => {
-        await loadConfig();
+        await loadConfig({ force: true });
         const conversationIdToDelete = activeConversationId;
         activeConversationId = null;
 
@@ -87,7 +87,7 @@
           trackEvent("login_success");
 
           try {
-            await loadConfig();
+            await loadConfig({ force: true });
           } catch (loadError) {
             addMessage("system", getReadableError(loadError));
           }

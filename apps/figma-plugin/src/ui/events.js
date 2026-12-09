@@ -34,8 +34,6 @@
         showMemberLogin("已清除本机登录信息；后台成员权限仍保持有效。");
       });
 
-      modelSelect.addEventListener("focus", loadConfig);
-      agentSelect.addEventListener("focus", loadConfig);
       agentSelect.addEventListener("change", updateRunState);
       materialSelectButton.addEventListener("click", async () => {
         await loadConfig();
@@ -55,10 +53,7 @@
         rememberPointerPosition(event);
         scheduleMaterialPanelAutoClose();
       });
-      colorPaletteSelect.addEventListener("focus", async () => {
-        await loadConfig();
-        openPalettePanel();
-      });
+      colorPaletteSelect.addEventListener("focus", openPalettePanel);
       paletteSelectWrap.addEventListener("mouseenter", () => {
         cancelPalettePanelAutoClose();
         openPalettePanel();
@@ -119,7 +114,6 @@
           schedulePalettePanelAutoClose();
         }
       });
-      shapeArchitectureSelect.addEventListener("focus", loadConfig);
       shapeArchitectureSelect.addEventListener("change", () => {
         shapeArchitectureId = shapeArchitectureSelect.value;
       });

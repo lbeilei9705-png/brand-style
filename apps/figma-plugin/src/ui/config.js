@@ -1,9 +1,23 @@
-      async function loadConfig() {
-        if (isLoadingConfig) {
+      async function loadConfig({ force = false } = {}) {
+        if (configLoadPromise) {
+          return configLoadPromise;
+        }
+
+        if (hasLoadedConfig && !force) {
           return;
         }
 
-        isLoadingConfig = true;
+        configLoadPromise = loadConfigFromApi();
+
+        try {
+          await configLoadPromise;
+          hasLoadedConfig = true;
+        } finally {
+          configLoadPromise = null;
+        }
+      }
+
+      async function loadConfigFromApi() {
         trackEvent("config_load_start");
         const selectedModelId = modelSelect.value;
         const selectedAgentId = agentSelect.value;
@@ -131,8 +145,6 @@
         } catch (error) {
           trackEvent("config_load_fail", { issueId: ensureIssueId(error), requestId: error?.requestId });
           throw error;
-        } finally {
-          isLoadingConfig = false;
         }
       }
 

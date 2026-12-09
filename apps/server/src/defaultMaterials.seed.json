@@ -5,7 +5,7 @@
       "name": "半透明树脂 / 亚克力",
       "description": "厚边、轻折射、细密闪点，适合高级透明质感图标。",
       "prompt": "半透明树脂/亚克力，厚边、轻折射、柔和透光，内部有细密闪点，边缘厚度明确，反射受控。",
-      "previewColor": "#DFF7FF",
+      "previewColor": "#DFF7FF", "previewImageUrl": "/assets/materials/translucent-resin-acrylic.jpg",
       "enabled": true,
       "createdAt": "2026-05-11T03:09:00.000Z",
       "updatedAt": "2026-05-11T03:09:00.000Z"
@@ -15,7 +15,7 @@
       "name": "白色水磨石 / 人造石",
       "description": "哑光平整表面，少量微 speckle 颗粒。",
       "prompt": "白色水磨石/人造石，哑光平整表面，少量微speckle颗粒，质感干净克制，不粗糙。",
-      "previewColor": "#F4F1EA",
+      "previewColor": "#F4F1EA", "previewImageUrl": "/assets/materials/white-terrazzo-stone.jpg",
       "enabled": true,
       "createdAt": "2026-05-11T03:09:00.000Z",
       "updatedAt": "2026-05-11T03:09:00.000Z"
@@ -25,7 +25,7 @@
       "name": "哑光喷砂塑料",
       "description": "中性白灰结构体块，反射柔和。",
       "prompt": "细腻哑光喷砂塑料，中性白灰结构体块，表面细腻，反射柔和，低噪点。",
-      "previewColor": "#D9DEE7",
+      "previewColor": "#D9DEE7", "previewImageUrl": "/assets/materials/matte-sandblasted-plastic.jpg",
       "enabled": true,
       "createdAt": "2026-05-11T03:09:00.000Z",
       "updatedAt": "2026-05-11T03:09:00.000Z"
@@ -35,7 +35,7 @@
       "name": "缎面拉丝金属",
       "description": "银灰色，柔亮边缘高光，受控反射。",
       "prompt": "缎面拉丝金属，银灰色，细腻拉丝纹理，柔亮边缘高光，反射受控，不要镜面电镀铬。",
-      "previewColor": "#C9D0D8",
+      "previewColor": "#C9D0D8", "previewImageUrl": "/assets/materials/satin-brushed-metal.jpg",
       "enabled": true,
       "createdAt": "2026-05-11T03:09:00.000Z",
       "updatedAt": "2026-05-11T03:09:00.000Z"
@@ -45,7 +45,7 @@
       "name": "细密网格织物材质",
       "description": "规则孔洞或编织网格，轻微半透明，可见交织结构和局部透光层次。",
       "prompt": "细密网格织物材质，由规则孔洞或编织网格构成，具有轻微半透明感，可见细密交织结构和局部透光层次。",
-      "previewColor": "#B8C7D9",
+      "previewColor": "#B8C7D9", "previewImageUrl": "/assets/materials/fine-mesh-fabric.jpg",
       "enabled": true,
       "createdAt": "2026-05-12T06:18:00.000Z",
       "updatedAt": "2026-05-12T06:18:00.000Z"
@@ -55,7 +55,7 @@
       "name": "软质泡棉材质",
       "description": "哑光细腻、轻微颗粒感，带柔软填充和受压凹陷。",
       "prompt": "软质泡棉材质，表面哑光、细腻，有轻微颗粒感，带柔软填充质感，受压区域会产生轻微凹陷和自然起伏。",
-      "previewColor": "#D7D2C8",
+      "previewColor": "#D7D2C8", "previewImageUrl": "/assets/materials/soft-foam.jpg",
       "enabled": true,
       "createdAt": "2026-05-12T06:18:00.000Z",
       "updatedAt": "2026-05-12T06:18:00.000Z"
@@ -65,7 +65,7 @@
       "name": "纸质压纹材质",
       "description": "规则凸点、凹凸纹或压印纹理，漫反射强且干净。",
       "prompt": "纸质压纹材质，表面带规则凸点、凹凸纹或压印纹理，漫反射强，质感干净，有轻微厚度感。",
-      "previewColor": "#F1E8D8",
+      "previewColor": "#F1E8D8", "previewImageUrl": "/assets/materials/embossed-paper.jpg",
       "enabled": true,
       "createdAt": "2026-05-12T06:18:00.000Z",
       "updatedAt": "2026-05-12T06:18:00.000Z"
@@ -75,7 +75,7 @@
       "name": "缎面塑胶材质",
       "description": "平滑但不强镜面，柔和反射，倒角处有细腻亮边。",
       "prompt": "缎面塑胶材质，表面平滑但不强镜面，反射柔和，倒角处有细腻亮边，整体干净现代。",
-      "previewColor": "#DCE3EA",
+      "previewColor": "#DCE3EA", "previewImageUrl": "/assets/materials/satin-plastic.jpg",
       "enabled": true,
       "createdAt": "2026-05-12T06:18:00.000Z",
       "updatedAt": "2026-05-12T06:18:00.000Z"
@@ -85,7 +85,7 @@
       "name": "半透明薄膜材质",
       "description": "轻微透光和折射，边缘柔和亮线，表面可带雾感。",
       "prompt": "半透明薄膜材质，轻微透光和折射，边缘有柔和亮线，表面可带雾感。",
-      "previewColor": "#D7F4F2",
+      "previewColor": "#D7F4F2", "previewImageUrl": "/assets/materials/translucent-film.jpg",
       "enabled": true,
       "createdAt": "2026-05-12T06:18:00.000Z",
       "updatedAt": "2026-05-13T10:11:37.495Z"
@@ -95,7 +95,7 @@
       "name": "柔性带状材质",
       "description": "细腻平滑或轻微织物纹理，柔韧弹性，反射克制。",
       "prompt": "柔性带状材质，表面细腻平滑或带轻微织物纹理，具有柔韧弹性感，反射克制。",
-      "previewColor": "#BFC7D1",
+      "previewColor": "#BFC7D1", "previewImageUrl": "/assets/materials/flexible-band.jpg",
       "enabled": true,
       "createdAt": "2026-05-12T06:18:00.000Z",
       "updatedAt": "2026-05-12T06:18:00.000Z"
@@ -105,7 +105,7 @@
       "name": "透明硬质亚克力材质",
       "description": "真实厚度、明显边缘折射，局部高光清晰。",
       "prompt": "透明硬质亚克力材质，具有真实厚度感，边缘折射明显，局部高光清晰，通透但不过度镜面。",
-      "previewColor": "#CFEAFF",
+      "previewColor": "#CFEAFF", "previewImageUrl": "/assets/materials/clear-hard-acrylic.jpg",
       "enabled": true,
       "createdAt": "2026-05-12T06:18:00.000Z",
       "updatedAt": "2026-05-12T06:18:00.000Z"
@@ -115,7 +115,7 @@
       "name": "线缆材质",
       "description": "表面光滑、柔和高光，柔韧感和清晰边缘。",
       "prompt": "线缆材质，表面光滑，有柔和高光，材质具有柔韧感，边缘清晰。",
-      "previewColor": "#202633",
+      "previewColor": "#202633", "previewImageUrl": "/assets/materials/smooth-cable.jpg",
       "enabled": true,
       "createdAt": "2026-05-12T06:18:00.000Z",
       "updatedAt": "2026-05-12T06:18:00.000Z"
@@ -125,7 +125,7 @@
       "name": "磨砂涂层材质",
       "description": "低反射、细颗粒、柔雾感明显，干净克制现代。",
       "prompt": "磨砂涂层材质，表面低反射、细颗粒、柔雾感明显，整体干净、克制、现代。",
-      "previewColor": "#C9CDD3",
+      "previewColor": "#C9CDD3", "previewImageUrl": "/assets/materials/frosted-coating.jpg",
       "enabled": true,
       "createdAt": "2026-05-12T06:18:00.000Z",
       "updatedAt": "2026-05-12T06:18:00.000Z"
@@ -135,7 +135,7 @@
       "name": "复合片材材质",
       "description": "纸质、塑胶或织物纹理，边缘可见厚度，轻薄但有支撑性。",
       "prompt": "复合片材材质，表面可呈现纸质、塑胶或织物纹理，边缘可见厚度，质感轻薄但有支撑性。",
-      "previewColor": "#E1D8C8",
+      "previewColor": "#E1D8C8", "previewImageUrl": "/assets/materials/composite-sheet.jpg",
       "enabled": true,
       "createdAt": "2026-05-12T06:18:00.000Z",
       "updatedAt": "2026-05-12T06:18:00.000Z"
@@ -145,7 +145,7 @@
       "name": "细密针织布料材质",
       "description": "规则织物经纬纹理，纤维感清晰，柔软漫反射，带轻微拉伸与压缩褶皱。",
       "prompt": "细密针织布料材质，表面有规则织物经纬纹理，纤维感清晰，漫反射为主，触感柔软，局部有轻微拉伸与压缩褶皱。",
-      "previewColor": "#C9C1B4",
+      "previewColor": "#C9C1B4", "previewImageUrl": "/assets/materials/fine-knit-fabric.jpg",
       "enabled": true,
       "createdAt": "2026-05-13T10:19:00.000Z",
       "updatedAt": "2026-05-13T10:19:00.000Z"
@@ -155,7 +155,7 @@
       "name": "软包填充材质",
       "description": "填充棉支撑、鼓胀柔软、边缘圆滑，带压痕凹陷和布料张力变化。",
       "prompt": "软包填充材质，内部像填充棉支撑，表面鼓胀柔软，边缘自然圆滑，有轻微压痕、凹陷和布料张力变化。",
-      "previewColor": "#D8D0C6",
+      "previewColor": "#D8D0C6", "previewImageUrl": "/assets/materials/padded-soft-fill.jpg",
       "enabled": true,
       "createdAt": "2026-05-13T10:19:00.000Z",
       "updatedAt": "2026-05-13T10:19:00.000Z"
@@ -165,7 +165,7 @@
       "name": "半透明织物覆膜材质",
       "description": "轻微透光，保留织物纹理，内部柔和体积感，弱反射和边缘透光层次。",
       "prompt": "半透明织物覆膜材质，具有轻微透光感，表面仍保留织物纹理，内部有柔和体积感，反射弱，边缘有淡淡透光层次。",
-      "previewColor": "#D8ECE7",
+      "previewColor": "#D8ECE7", "previewImageUrl": "/assets/materials/translucent-fabric-film.jpg",
       "enabled": true,
       "createdAt": "2026-05-13T10:19:00.000Z",
       "updatedAt": "2026-05-13T10:19:00.000Z"
@@ -175,7 +175,7 @@
       "name": "条纹压纹贴片材质",
       "description": "方向一致的细密条纹或微沟槽，略带浮雕厚度，边缘清晰且反射柔和。",
       "prompt": "条纹压纹贴片材质，表面有方向一致的细密条纹或微沟槽，略带浮雕厚度，边缘清晰，反射柔和。",
-      "previewColor": "#C8CDD4",
+      "previewColor": "#C8CDD4", "previewImageUrl": "/assets/materials/striped-embossed-patch.jpg",
       "enabled": true,
       "createdAt": "2026-05-13T10:19:00.000Z",
       "updatedAt": "2026-05-13T10:19:00.000Z"
@@ -185,7 +185,7 @@
       "name": "绒面/磨砂布料材质",
       "description": "细腻柔雾、短绒感明显，粗糙度较高，无强反光，柔软亲和。",
       "prompt": "绒面/磨砂布料材质，表面细腻柔雾，短绒感明显，粗糙度较高，无强反光，适合表现柔软亲和的触感。",
-      "previewColor": "#BDB5AA",
+      "previewColor": "#BDB5AA", "previewImageUrl": "/assets/materials/suede-matte-fabric.jpg",
       "enabled": true,
       "createdAt": "2026-05-13T10:19:00.000Z",
       "updatedAt": "2026-05-13T10:19:00.000Z"
@@ -195,6 +195,7 @@
       "name": "软糖塑胶",
       "description": "果冻涂层",
       "prompt": "软糖塑胶/果冻涂层，厚实圆润，柔和高光，轻微黏润感，云状混色。",
+      "previewImageUrl": "/assets/materials/material_1782378787805.jpg",
       "enabled": true,
       "createdAt": "2026-06-25T09:13:07.805Z",
       "updatedAt": "2026-06-25T09:13:07.805Z"
@@ -204,6 +205,7 @@
       "name": "泡棉橡胶/喷砂颗粒",
       "description": "泡棉橡胶/喷砂颗粒涂层",
       "prompt": "泡棉橡胶/喷砂颗粒涂层，哑光柔软，大量细小 speckle 颗粒。",
+      "previewImageUrl": "/assets/materials/material_1782378823163.jpg",
       "enabled": true,
       "createdAt": "2026-06-25T09:13:43.163Z",
       "updatedAt": "2026-06-25T09:13:43.163Z"
@@ -213,6 +215,7 @@
       "name": "软包填充微褶皱",
       "description": "柔软填充感",
       "prompt": "软包填充结构，柔软填充感，微褶皱，轻微压缩变形。",
+      "previewImageUrl": "/assets/materials/material_1782378983652.jpg",
       "enabled": true,
       "createdAt": "2026-06-25T09:16:23.652Z",
       "updatedAt": "2026-06-25T09:16:23.652Z"
@@ -222,7 +225,7 @@
       "name": "哑光喷砂橡胶漆",
       "description": "粉末涂层质感，粗糙度高，几乎无镜面高光，表面细腻砂感。",
       "prompt": "哑光喷砂橡胶漆/粉末涂层，粗糙度高，几乎无镜面高光，表面细腻砂感；可带少量白色speckle颗粒点。",
-      "previewColor": "#D5D8DD",
+      "previewColor": "#D5D8DD", "previewImageUrl": "/assets/materials/matte-sandblasted-rubber-paint.jpg",
       "enabled": true,
       "createdAt": "2026-07-21T08:05:00.000Z",
       "updatedAt": "2026-07-21T08:05:00.000Z"
@@ -232,7 +235,7 @@
       "name": "细密织物/网格纹理",
       "description": "规则点阵或菱格网格，哑光漫反射，纹理尺度小且均匀。",
       "prompt": "细密织物网格纹理表面（规则点阵/菱格），哑光漫反射，纹理尺度很小且均匀，轻微受光层次，无强反光。",
-      "previewColor": "#B8C7D9",
+      "previewColor": "#B8C7D9", "previewImageUrl": "/assets/materials/fine-fabric-mesh-texture.jpg",
       "enabled": true,
       "createdAt": "2026-07-21T08:05:00.000Z",
       "updatedAt": "2026-07-21T08:05:00.000Z"
@@ -242,7 +245,7 @@
       "name": "纸纤维卡纸/纸浆板",
       "description": "漫反射强，带微小纤维噪点和彩色小颗粒，边缘干爽。",
       "prompt": "纸纤维卡纸/纸浆板材质，漫反射强，带微小纤维噪点与彩色小颗粒，几乎无高光，边缘略显干爽。",
-      "previewColor": "#E8DDCB",
+      "previewColor": "#E8DDCB", "previewImageUrl": "/assets/materials/paper-fiber-cardboard-pulp-board.jpg",
       "enabled": true,
       "createdAt": "2026-07-21T08:05:00.000Z",
       "updatedAt": "2026-07-21T08:05:00.000Z"
@@ -252,7 +255,7 @@
       "name": "半透明磨砂亚克力/玻璃",
       "description": "透光带雾感，厚边有折射高光，内部柔散射。",
       "prompt": "半透明磨砂亚克力/玻璃，透光但带雾感，厚边有一圈亮的折射高光，内部柔散射，不要清澈镜面。",
-      "previewColor": "#D8F2F4",
+      "previewColor": "#D8F2F4", "previewImageUrl": "/assets/materials/frosted-translucent-acrylic-glass.jpg",
       "enabled": true,
       "createdAt": "2026-07-21T08:05:00.000Z",
       "updatedAt": "2026-07-21T08:05:00.000Z"
@@ -262,7 +265,7 @@
       "name": "方向性细条纹压纹",
       "description": "微沟槽条纹方向一致，哑光白或浅灰，细节克制。",
       "prompt": "方向性细条纹压纹表面（微沟槽），条纹一致方向，哑光白或浅灰，提升细节但不抢高光。",
-      "previewColor": "#E5E7EA",
+      "previewColor": "#E5E7EA", "previewImageUrl": "/assets/materials/directional-fine-stripe-emboss.jpg",
       "enabled": true,
       "createdAt": "2026-07-21T08:05:00.000Z",
       "updatedAt": "2026-07-21T08:05:00.000Z"
@@ -272,7 +275,7 @@
       "name": "细颗粒哑光塑料",
       "description": "微砂纹漫反射，边缘倒角有柔亮薄高光。",
       "prompt": "细颗粒哑光塑料，微砂纹，漫反射为主，边缘倒角处有柔亮薄高光，整体干净高级。",
-      "previewColor": "#D9DEE7",
+      "previewColor": "#D9DEE7", "previewImageUrl": "/assets/materials/fine-grain-matte-plastic.jpg",
       "enabled": true,
       "createdAt": "2026-07-21T08:05:00.000Z",
       "updatedAt": "2026-07-21T08:05:00.000Z"
@@ -282,7 +285,7 @@
       "name": "针织布料/毛绒软包",
       "description": "细密织物纹理，蓬松鼓胀，带轻微褶皱压痕。",
       "prompt": "针织布料/毛绒软包，细密织物纹理，蓬松鼓胀，轻微褶皱压痕。",
-      "previewColor": "#CFC4B8",
+      "previewColor": "#CFC4B8", "previewImageUrl": "/assets/materials/knitted-plush-soft-pack.jpg",
       "enabled": true,
       "createdAt": "2026-07-21T08:05:00.000Z",
       "updatedAt": "2026-07-21T08:05:00.000Z"
@@ -292,7 +295,7 @@
       "name": "亮面复合板/印花滑板",
       "description": "清晰印刷层，透明亮面涂层，边缘有真实厚度。",
       "prompt": "亮面复合板/印花滑板，清晰印刷层，透明亮面涂层，真实厚度。",
-      "previewColor": "#E7E0D1",
+      "previewColor": "#E7E0D1", "previewImageUrl": "/assets/materials/glossy-composite-printed-skateboard.jpg",
       "enabled": true,
       "createdAt": "2026-07-21T08:05:00.000Z",
       "updatedAt": "2026-07-21T08:05:00.000Z"
@@ -302,7 +305,7 @@
       "name": "布面印刷/柔性贴纸",
       "description": "图案清晰服帖，带轻微织物纹理和柔性贴合感。",
       "prompt": "布面印刷/柔性贴纸，图案清晰服帖，带轻微织物纹理。",
-      "previewColor": "#D9D0C3",
+      "previewColor": "#D9D0C3", "previewImageUrl": "/assets/materials/printed-fabric-flexible-sticker.jpg",
       "enabled": true,
       "createdAt": "2026-07-21T08:05:00.000Z",
       "updatedAt": "2026-07-21T08:05:00.000Z"
@@ -312,7 +315,7 @@
       "name": "光滑树脂小件",
       "description": "圆润光滑，柔和反射，糖果感体积。",
       "prompt": "光滑树脂小件，圆润光滑，柔和反射，糖果感体积。",
-      "previewColor": "#D7ECF7",
+      "previewColor": "#D7ECF7", "previewImageUrl": "/assets/materials/smooth-resin-small-part.jpg",
       "enabled": true,
       "createdAt": "2026-07-21T08:05:00.000Z",
       "updatedAt": "2026-07-21T08:05:00.000Z"
@@ -322,7 +325,7 @@
       "name": "充气橡胶",
       "description": "圆鼓柔软，有弹性和拉伸感。",
       "prompt": "充气橡胶，圆鼓柔软，有弹性和拉伸感。",
-      "previewColor": "#D8D5F2",
+      "previewColor": "#D8D5F2", "previewImageUrl": "/assets/materials/inflatable-rubber.jpg",
       "enabled": true,
       "createdAt": "2026-07-21T08:05:00.000Z",
       "updatedAt": "2026-07-21T08:05:00.000Z"
@@ -332,7 +335,7 @@
       "name": "喷砂塑胶/细颗粒涂层",
       "description": "细密均匀砂感颗粒，粗糙度中高，反射克制，边缘柔亮。",
       "prompt": "喷砂塑胶 / 细颗粒涂层材质：表面有细密均匀砂感颗粒，粗糙度中高，反射克制但边缘有柔和亮边。",
-      "previewColor": "#CDD2D8",
+      "previewColor": "#CDD2D8", "previewImageUrl": "/assets/materials/sandblasted-plastic-fine-grain-coating.jpg",
       "enabled": true,
       "createdAt": "2026-07-21T08:05:00.000Z",
       "updatedAt": "2026-07-21T08:05:00.000Z"
@@ -342,7 +345,7 @@
       "name": "半透明树脂/磨砂亚克力",
       "description": "真实厚度，边缘透光和折射亮线，内部轻微体积感。",
       "prompt": "半透明树脂 / 磨砂亚克力材质：具有真实厚度，边缘有轻微透光和折射亮线，内部带轻微体积感，表面细腻，不完全透明。",
-      "previewColor": "#D8EEF1",
+      "previewColor": "#D8EEF1", "previewImageUrl": "/assets/materials/translucent-resin-frosted-acrylic.jpg",
       "enabled": true,
       "createdAt": "2026-07-21T08:05:00.000Z",
       "updatedAt": "2026-07-21T08:05:00.000Z"
@@ -352,7 +355,7 @@
       "name": "细腻微砂磨砂表面",
       "description": "低反射，细腻微砂纹，字样可平整印刷或轻微浮雕。",
       "prompt": "磨砂表面为细腻微砂纹，低反射，字样以平整印刷或轻微浮雕方式呈现。",
-      "previewColor": "#D0D2D5",
+      "previewColor": "#D0D2D5", "previewImageUrl": "/assets/materials/fine-micro-sand-frosted-surface.jpg",
       "enabled": true,
       "createdAt": "2026-07-21T08:05:00.000Z",
       "updatedAt": "2026-07-21T08:05:00.000Z"
@@ -362,7 +365,7 @@
       "name": "缎面金属",
       "description": "拉丝或喷砂金属，受控反射，宽而柔的金属高光，倒角亮边清晰。",
       "prompt": "缎面金属材质：拉丝金属或喷砂金属表面，受控反射，宽而柔的金属高光，倒角亮边清晰。",
-      "previewColor": "#C2C8D0",
+      "previewColor": "#C2C8D0", "previewImageUrl": "/assets/materials/satin-metal.jpg",
       "enabled": true,
       "createdAt": "2026-07-21T08:05:00.000Z",
       "updatedAt": "2026-07-21T08:05:00.000Z"
@@ -372,7 +375,7 @@
       "name": "皮革/微纹理橡胶",
       "description": "细密皮革纹或橡胶颗粒纹，哑光厚实，反射很弱。",
       "prompt": "皮革 / 微纹理橡胶材质：表面有细密皮革纹或橡胶颗粒纹，哑光为主，触感厚实，反射很弱。",
-      "previewColor": "#8A7D70",
+      "previewColor": "#8A7D70", "previewImageUrl": "/assets/materials/leather-micro-texture-rubber.jpg",
       "enabled": true,
       "createdAt": "2026-07-21T08:05:00.000Z",
       "updatedAt": "2026-07-21T08:05:00.000Z"
@@ -382,7 +385,7 @@
       "name": "精密刻线/压印图形细节",
       "description": "表面浅刻细线，清晰但不突兀。",
       "prompt": "精密刻线 / 压印图形细节：在物体表面有细线刻痕，线条浅刻入材质中，清晰但不突兀。",
-      "previewColor": "#B9BDC4",
+      "previewColor": "#B9BDC4", "previewImageUrl": "/assets/materials/precision-engraved-embossed-lines.jpg",
       "enabled": true,
       "createdAt": "2026-07-21T08:05:00.000Z",
       "updatedAt": "2026-07-21T08:05:00.000Z"
@@ -392,7 +395,7 @@
       "name": "充气橡胶/软体PVC",
       "description": "柔软有弹性，轻微膨胀张力，受压处有凹陷和褶皱。",
       "prompt": "充气橡胶 / 软体PVC材质：表面柔软有弹性，轻微膨胀张力感，受压处有自然凹陷和褶皱，反射柔和，具有充气物的饱满触感。",
-      "previewColor": "#D8D5F2",
+      "previewColor": "#D8D5F2", "previewImageUrl": "/assets/materials/inflatable-rubber-soft-pvc.jpg",
       "enabled": true,
       "createdAt": "2026-07-21T08:05:00.000Z",
       "updatedAt": "2026-07-21T08:05:00.000Z"
@@ -402,7 +405,7 @@
       "name": "软包织物材质",
       "description": "细密织物纹理，漫反射，柔软，受拉伸挤压有褶皱压痕。",
       "prompt": "软包织物材质：表面有细密织物纹理，漫反射为主，触感柔软，受拉伸和挤压时会产生自然褶皱、压痕和布料张力变化。",
-      "previewColor": "#CFC4B8",
+      "previewColor": "#CFC4B8", "previewImageUrl": "/assets/materials/soft-pack-fabric.jpg",
       "enabled": true,
       "createdAt": "2026-07-21T08:05:00.000Z",
       "updatedAt": "2026-07-21T08:05:00.000Z"
@@ -412,7 +415,7 @@
       "name": "枕头/填充棉材质",
       "description": "柔软填充感，表面蓬松，受压后有凹陷鼓包和回弹。",
       "prompt": "枕头 / 填充棉材质：内部有柔软填充感，表面蓬松，受压后出现自然凹陷、鼓包和回弹感，整体柔和、轻盈。",
-      "previewColor": "#E2D8CC",
+      "previewColor": "#E2D8CC", "previewImageUrl": "/assets/materials/pillow-cotton-fill.jpg",
       "enabled": true,
       "createdAt": "2026-07-21T08:05:00.000Z",
       "updatedAt": "2026-07-21T08:05:00.000Z"
@@ -422,7 +425,7 @@
       "name": "软胶涂层材质",
       "description": "平滑但不强镜面，带轻微弹性和柔和高光。",
       "prompt": "软胶涂层材质：表面平滑但不强镜面，带轻微弹性和柔和高光，介于橡胶与软塑之间，适合更干净的软体表面。",
-      "previewColor": "#DDE1E6",
+      "previewColor": "#DDE1E6", "previewImageUrl": "/assets/materials/soft-rubber-coating.jpg",
       "enabled": true,
       "createdAt": "2026-07-21T08:05:00.000Z",
       "updatedAt": "2026-07-21T08:05:00.000Z"
@@ -432,7 +435,7 @@
       "name": "半透明充气膜材质",
       "description": "轻微透光，柔和折射和雾感，表面有柔软张力。",
       "prompt": "半透明充气膜材质：轻微透光，带柔和折射和雾感，表面有柔软张力，受压处出现微弱形变，边缘可见透光层次。",
-      "previewColor": "#D7F4F2",
+      "previewColor": "#D7F4F2", "previewImageUrl": "/assets/materials/translucent-inflatable-film.jpg",
       "enabled": true,
       "createdAt": "2026-07-21T08:05:00.000Z",
       "updatedAt": "2026-07-21T08:05:00.000Z"
@@ -442,7 +445,7 @@
       "name": "缝线/压边细节材质",
       "description": "轻微缝合线、压边、折边或热压封边痕迹，细节克制。",
       "prompt": "缝线 / 压边细节材质：表面有轻微缝合线、压边、折边或热压封边痕迹，细节克制，增强软体工业制品的真实感。",
-      "previewColor": "#C8BFB4",
+      "previewColor": "#C8BFB4", "previewImageUrl": "/assets/materials/stitching-pressed-edge-detail.jpg",
       "enabled": true,
       "createdAt": "2026-07-21T08:05:00.000Z",
       "updatedAt": "2026-07-21T08:05:00.000Z"
@@ -452,7 +455,7 @@
       "name": "局部高光涂层材质",
       "description": "柔软基材表面覆盖薄层清漆或光滑涂层，柔和高光，底层纹理可见。",
       "prompt": "局部高光涂层材质：柔软基材表面覆盖薄层清漆或光滑涂层，产生受控柔和高光，底层纹理仍然可见，不要强镜面。",
-      "previewColor": "#E5E0D8",
+      "previewColor": "#E5E0D8", "previewImageUrl": "/assets/materials/local-gloss-coating.jpg",
       "enabled": true,
       "createdAt": "2026-07-21T08:05:00.000Z",
       "updatedAt": "2026-07-21T08:05:00.000Z"
@@ -460,37 +463,37 @@
     { "id": "iridescent-coating", "name": "虹彩镀膜",
       "description": "随观察角度呈现连续虹彩变化，细腻珠光，无亮片。",
       "prompt": "虹彩镀膜，随表面角度呈现虹彩变化，细腻珠光，柔和金属反射，平滑连续的过渡，无亮片。",
-      "previewColor": "#D8E6F2", "enabled": true,
+      "previewColor": "#D8E6F2", "previewImageUrl": "/assets/materials/iridescent-coating.jpg", "enabled": true,
       "createdAt": "2026-12-09T05:40:00.000Z", "updatedAt": "2026-12-09T05:40:00.000Z" },
     { "id": "matte-silicone", "name": "哑光硅胶",
       "description": "粉雾触感、低反光，柔软厚实且无织物纤维。",
       "prompt": "软质硅胶，细腻粉雾触感，极细微颗粒，低反光，柔和漫反射，柔软厚实，均匀哑光表面，无织物纤维。",
-      "previewColor": "#D6D8DC", "enabled": true,
+      "previewColor": "#D6D8DC", "previewImageUrl": "/assets/materials/matte-silicone.jpg", "enabled": true,
       "createdAt": "2026-12-09T05:40:00.000Z", "updatedAt": "2026-12-09T05:40:00.000Z" },
     { "id": "concentric-circle-engraving", "name": "同心圆刻纹",
       "description": "密集等距的同心圆浅沟槽，形成精密唱片纹高光。",
       "prompt": "亚克力，表面覆盖密集等距的同心圆浅沟槽，精密唱片纹，细小圆环自然贴合曲面，沟槽边缘形成清晰高光。",
-      "previewColor": "#D7ECF7", "enabled": true,
+      "previewColor": "#D7ECF7", "previewImageUrl": "/assets/materials/concentric-circle-engraving.jpg", "enabled": true,
       "createdAt": "2026-12-09T05:40:00.000Z", "updatedAt": "2026-12-09T05:40:00.000Z" },
     { "id": "diagonal-stripe-emboss", "name": "斜向条纹",
       "description": "等距斜向凸起条纹沿曲面连续包覆，凹凸层次清晰。",
       "prompt": "柔光塑料，细密平行的斜向凸起条纹，等距排列，浅浮雕结构，纹路沿曲面连续包覆，凸脊柔亮，凹槽阴影清晰。",
-      "previewColor": "#DCE3EA", "enabled": true,
+      "previewColor": "#DCE3EA", "previewImageUrl": "/assets/materials/diagonal-stripe-emboss.jpg", "enabled": true,
       "createdAt": "2026-12-09T05:40:00.000Z", "updatedAt": "2026-12-09T05:40:00.000Z" },
     { "id": "micro-dot-array", "name": "微凸点阵",
       "description": "细密规则的微凸圆点均匀排列，每颗粒都有独立明暗。",
       "prompt": "软质聚合物，表面覆盖细密规则的微凸圆点，均匀点阵排列，浅浮雕颗粒，微亮表面，颗粒具有独立高光与阴影。",
-      "previewColor": "#D5D8DD", "enabled": true,
+      "previewColor": "#D5D8DD", "previewImageUrl": "/assets/materials/micro-dot-array.jpg", "enabled": true,
       "createdAt": "2026-12-09T05:40:00.000Z", "updatedAt": "2026-12-09T05:40:00.000Z" },
     { "id": "pyramid-emboss", "name": "金字塔压纹",
       "description": "微型金字塔按菱形网格排列，切面透光且富有层次。",
       "prompt": "半透明软质PVC，表面覆盖密集规则的微型金字塔压纹，菱形网格排列，细小三角切面，凸起尖端捕捉高光，透光且有层次。",
-      "previewColor": "#D8EEF1", "enabled": true,
+      "previewColor": "#D8EEF1", "previewImageUrl": "/assets/materials/pyramid-emboss.jpg", "enabled": true,
       "createdAt": "2026-12-09T05:40:00.000Z", "updatedAt": "2026-12-09T05:40:00.000Z" },
     { "id": "rounded-groove-resin", "name": "圆润沟槽",
       "description": "连续弧形沟槽与饱满凸脊顺着曲面自然弯曲。",
       "prompt": "半透明软树脂，表面具有连续弧形沟槽，圆润饱满的平行凸脊，纹路顺着曲面弯曲，凸脊光滑明亮，凹槽柔和渐暗。",
-      "previewColor": "#D7F4F2", "enabled": true,
+      "previewColor": "#D7F4F2", "previewImageUrl": "/assets/materials/rounded-groove-resin.jpg", "enabled": true,
       "createdAt": "2026-12-09T05:40:00.000Z", "updatedAt": "2026-12-09T05:40:00.000Z" }
   ]
 }

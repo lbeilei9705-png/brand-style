@@ -116,7 +116,13 @@ function withBuiltInMaterials(materials: MaterialPresetConfig[]): MaterialPreset
     const hasBuiltInMaterial = items.some((material) => material.id === builtInMaterial.id);
 
     return hasBuiltInMaterial
-      ? items.map((material) => (material.id === builtInMaterial.id ? { ...builtInMaterial, ...material } : material))
+      ? items.map((material) => (material.id === builtInMaterial.id
+        ? {
+            ...builtInMaterial,
+            ...material,
+            previewImageUrl: material.previewImageUrl || builtInMaterial.previewImageUrl,
+          }
+        : material))
       : [...items, builtInMaterial];
   }, materials);
 }

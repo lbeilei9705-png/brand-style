@@ -86,11 +86,13 @@ test("built-in scenario agents cannot be deleted", () => {
   }
 });
 
-test("default material catalog includes the new non-duplicate free-mix materials", () => {
+test("default material catalog includes preview images and new free-mix materials", () => {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "icon-style-materials-"));
 
   try {
-    const materialIds = new Set(new ConfigStore(dataDir).listMaterials().map((material) => material.id));
+    const store = new ConfigStore(dataDir);
+    const materials = store.listMaterials();
+    const materialsById = new Map(materials.map((material) => [material.id, material]));
 
     for (const id of [
       "iridescent-coating",
@@ -101,8 +103,29 @@ test("default material catalog includes the new non-duplicate free-mix materials
       "pyramid-emboss",
       "rounded-groove-resin",
     ]) {
-      assert.equal(materialIds.has(id), true, `${id} should be available in free mix`);
+      const material = materialsById.get(id);
+      assert.ok(material, `${id} should be available in free mix`);
+      assert.equal(material.previewImageUrl, `/assets/materials/${id}.jpg`);
     }
+
+    for (const material of materials) {
+      assert.ok(material.previewImageUrl, `${material.id} should have a preview image`);
+      assert.equal(
+        fs.existsSync(new URL(`../../web/public${material.previewImageUrl}`, import.meta.url)),
+        true,
+        `${material.id} preview image should exist`,
+      );
+    }
+
+    const config = store.read();
+    config.materials = config.materials.map((material) => (
+      material.id === "composite-sheet" ? { ...material, previewImageUrl: "" } : material
+    ));
+    store.write(config);
+    assert.equal(
+      store.listMaterials().find((material) => material.id === "composite-sheet")?.previewImageUrl,
+      "/assets/materials/composite-sheet.jpg",
+    );
   } finally {
     fs.rmSync(dataDir, { recursive: true, force: true });
   }

@@ -57,6 +57,11 @@ execFileSync(node, ["--check", "dist/code.js"], {
 });
 
 const ui = await readFile(resolve(appRoot, "dist/ui.html"), "utf8");
+const composerCss = await readFile(resolve(appRoot, "src/ui/styles/composer.css"), "utf8");
+const responsiveCss = await readFile(resolve(appRoot, "src/ui/styles/responsive.css"), "utf8");
+if (!composerCss.trimEnd().endsWith("}") || responsiveCss.trimStart().startsWith("}")) {
+  throw new Error("UI style fragments must close their own CSS rules.");
+}
 const scriptMatch = ui.match(/<script>([\s\S]*)<\/script>/);
 if (!scriptMatch) {
   throw new Error("Inline UI script was not found.");

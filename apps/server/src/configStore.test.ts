@@ -4,6 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { ConfigStore, type StoredConfig } from "./configStore.ts";
+import { buildEndpointAttempts } from "./providers/fintopiaEndpoint.ts";
 import type { RemoteConfigStore } from "./storage/supabaseConfigStore.ts";
 
 function emptyConfig(modelName: string): StoredConfig {
@@ -126,6 +127,47 @@ test("default material catalog includes preview images and new free-mix material
       store.listMaterials().find((material) => material.id === "composite-sheet")?.previewImageUrl,
       "/assets/materials/composite-sheet.jpg",
     );
+  } finally {
+    fs.rmSync(dataDir, { recursive: true, force: true });
+  }
+});
+
+test("legacy GPT Image 2 config upgrades to the Fintopia OpenAI endpoint", () => {
+  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "icon-style-fintopia-openai-"));
+
+  try {
+    const config = emptyConfig("legacy");
+    config.models = [{
+      id: "fintopia-gpt-image-2",
+      name: "Fintopia GPT Image 2",
+      provider: "fintopia",
+      model: "gpt-image-2",
+      apiUrl: "https://all-in-one-ai.fintopia.tech/",
+      apiVersion: "2024-02-01",
+      apiStyle: "azure",
+      purpose: "image",
+      quality: "auto",
+      enabled: true,
+      createdAt: "2026-01-01T00:00:00.000Z",
+      updatedAt: "2026-01-01T00:00:00.000Z",
+    }];
+    const store = new ConfigStore(dataDir);
+    store.write(config);
+    const model = store.listModels().find((item) => item.id === "fintopia-gpt-image-2");
+
+    assert.ok(model);
+    assert.equal(model.apiUrl, "https://all-in-one-ai.fintopia.tech/openai");
+    assert.equal(model.apiStyle, "openai");
+    assert.equal(model.apiVersion, "");
+    assert.equal(model.apiPath, "");
+    assert.equal(buildEndpointAttempts({
+      apiUrl: model.apiUrl,
+      apiKey: "test-key",
+      model: model.model,
+      version: model.apiVersion || "",
+      apiStyle: model.apiStyle,
+      apiPath: model.apiPath,
+    })[0]?.endpoint, "https://all-in-one-ai.fintopia.tech/openai/v1/images/generations");
   } finally {
     fs.rmSync(dataDir, { recursive: true, force: true });
   }

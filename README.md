@@ -53,10 +53,11 @@ http://localhost:5180/app
 
 ```text
 IMAGE_PROVIDER=fintopia
-FINTOPIA_API_URL=https://all-in-one-ai.fintopia.tech/
+FINTOPIA_API_URL=https://all-in-one-ai.fintopia.tech/openai
 FINTOPIA_API_KEY=你的 key
 FINTOPIA_IMAGE_MODEL=gpt-image-2
-FINTOPIA_API_VERSION=2024-02-01
+FINTOPIA_API_VERSION=
+FINTOPIA_API_STYLE=openai
 ```
 
 如果想临时回到 mock 模式，把 `.env` 改为：

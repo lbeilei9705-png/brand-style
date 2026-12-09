@@ -213,10 +213,20 @@ function normalizeNanoImageModel(model: ModelConfig): ModelConfig {
   };
 }
 
+function normalizeFintopiaGptImageModel(model: ModelConfig): ModelConfig {
+  if (model.id !== "fintopia-gpt-image-2") return model;
+
+  return {
+    ...model,
+    apiUrl: "https://all-in-one-ai.fintopia.tech/openai",
+    apiVersion: "", apiStyle: "openai", apiPath: "",
+  };
+}
+
 export function hydrateConfig(config: StoredConfig): StoredConfig {
   return {
     models: withBuiltInModels(config.models).map((model) => {
-      const normalizedModel = normalizeNanoImageModel(model);
+      const normalizedModel = normalizeFintopiaGptImageModel(normalizeNanoImageModel(model));
       const modelWithKeySource = {
         ...normalizedModel,
         apiKeyEnv: normalizedModel.apiKeyEnv || getDefaultModelApiKeyEnv(normalizedModel),
@@ -255,10 +265,10 @@ export function defaultConfig(): StoredConfig {
         name: "Fintopia GPT Image 2",
         provider: "fintopia",
         model: process.env.FINTOPIA_IMAGE_MODEL || "gpt-image-2",
-        apiUrl: process.env.FINTOPIA_API_URL || "https://all-in-one-ai.fintopia.tech/",
+        apiUrl: "https://all-in-one-ai.fintopia.tech/openai",
         apiKey: process.env.FINTOPIA_API_KEY,
-        apiVersion: process.env.FINTOPIA_API_VERSION || "2024-02-01",
-        apiStyle: "azure",
+        apiVersion: "",
+        apiStyle: "openai",
         apiPath: "",
         purpose: "image",
         quality: "auto",

@@ -1,7 +1,7 @@
 {
   "models": [
     {
-      "apiStyle": "azure",
+      "apiStyle": "openai",
       "quality": "auto",
       "enabled": true,
       "id": "fintopia-gpt-image-2",
@@ -9,9 +9,10 @@
       "provider": "fintopia",
       "model": "gpt-image-2",
       "purpose": "image",
-      "apiUrl": "https://all-in-one-ai.fintopia.tech/",
+      "apiUrl": "https://all-in-one-ai.fintopia.tech/openai",
       "apiKeyEnv": "FINTOPIA_API_KEY",
-      "apiVersion": "2024-02-01",
+      "apiVersion": "",
+      "apiPath": "",
       "createdAt": "2026-05-08T16:27:18.677Z",
       "updatedAt": "2026-05-11T04:39:00.000Z"
     },

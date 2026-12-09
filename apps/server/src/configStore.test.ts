@@ -173,6 +173,26 @@ test("legacy GPT Image 2 config upgrades to the Fintopia OpenAI endpoint", () =>
   }
 });
 
+test("missing GPT Image 2 config is restored as a built-in image model", () => {
+  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "icon-style-fintopia-built-in-"));
+
+  try {
+    const config = emptyConfig("other-model");
+    config.models = [];
+    const store = new ConfigStore(dataDir);
+    store.write(config);
+    const model = store.listModels().find((item) => item.id === "fintopia-gpt-image-2");
+
+    assert.ok(model);
+    assert.equal(model.enabled, true);
+    assert.equal(model.purpose, "image");
+    assert.equal(model.apiUrl, "https://all-in-one-ai.fintopia.tech/openai");
+    assert.equal(model.apiKeyEnv, "FINTOPIA_API_KEY");
+  } finally {
+    fs.rmSync(dataDir, { recursive: true, force: true });
+  }
+});
+
 test("model API keys are never persisted locally or remotely", async () => {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "icon-style-config-"));
   let remoteConfig: StoredConfig | undefined;

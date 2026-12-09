@@ -3,6 +3,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import type { AgentConfig, ColorPaletteConfig, MaterialPresetConfig, ModelConfig, OperationScenarioConfig, ScenarioAgentCaseConfig, ScenarioAgentConfig, ShapeArchitectureConfig } from "../../../packages/shared/src/index.ts";
 import type { StoredConfig } from "./configStore.ts";
+import { normalizeFintopiaGptImageModel, withBuiltInModels } from "./modelDefaults.ts";
 import { defaultScenarioAgents } from "./pipeline/scenarioAgentDefaults.ts";
 
 export function now(): string {
@@ -68,30 +69,8 @@ function getDefaultModelApiKeyEnv(model: ModelConfig): string | undefined {
   return modelApiKeyEnvNames[model.id]?.[0];
 }
 
-const mockPreviewModel: ModelConfig = {
-  id: "mock-preview", name: "Mock Preview", provider: "mock", model: "mock-preview",
-  purpose: "image", quality: "auto", enabled: true,
-  createdAt: "2026-05-08T16:27:18.677Z", updatedAt: "2026-05-28T08:00:00.000Z",
-};
-
-const gemini31ProModel: ModelConfig = {
-  id: "gemini-3-1-pro", name: "Gemini 3.1 Pro", provider: "fintopia",
-  model: "gemini-3.1-pro-preview",
-  apiUrl: process.env.GOOGLE_GEMINI_PROXY_URL || `${(process.env.SUPABASE_URL || "https://zbhvoeakhrvzahmmades.supabase.co").replace(/\/+$/, "")}/functions/v1/gemini-proxy`,
-  apiStyle: "custom", apiPath: "", purpose: "language", quality: "auto", enabled: true,
-  createdAt: "2026-07-21T05:28:00.000Z", updatedAt: "2026-07-21T05:28:00.000Z",
-};
 let seedConfigCache: StoredConfig | undefined;
 let hasLoadedSeedConfig = false;
-
-function withBuiltInModels(models: ModelConfig[]): ModelConfig[] {
-  return [gemini31ProModel, mockPreviewModel].reduce((items, builtInModel) => {
-    const hasBuiltInModel = items.some((model) => model.id === builtInModel.id);
-    return hasBuiltInModel
-      ? items.map((model) => (model.id === builtInModel.id ? { ...builtInModel, ...model } : model))
-      : [...items, builtInModel];
-  }, models);
-}
 
 function readSeedConfig(): StoredConfig | undefined {
   if (hasLoadedSeedConfig) return seedConfigCache;
@@ -210,16 +189,6 @@ function normalizeNanoImageModel(model: ModelConfig): ModelConfig {
     apiVersion: "",
     apiStyle: "custom",
     apiPath: "",
-  };
-}
-
-function normalizeFintopiaGptImageModel(model: ModelConfig): ModelConfig {
-  if (model.id !== "fintopia-gpt-image-2") return model;
-
-  return {
-    ...model,
-    apiUrl: "https://all-in-one-ai.fintopia.tech/openai",
-    apiVersion: "", apiStyle: "openai", apiPath: "",
   };
 }
 

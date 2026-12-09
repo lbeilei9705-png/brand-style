@@ -86,6 +86,28 @@ test("built-in scenario agents cannot be deleted", () => {
   }
 });
 
+test("default material catalog includes the new non-duplicate free-mix materials", () => {
+  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "icon-style-materials-"));
+
+  try {
+    const materialIds = new Set(new ConfigStore(dataDir).listMaterials().map((material) => material.id));
+
+    for (const id of [
+      "iridescent-coating",
+      "matte-silicone",
+      "concentric-circle-engraving",
+      "diagonal-stripe-emboss",
+      "micro-dot-array",
+      "pyramid-emboss",
+      "rounded-groove-resin",
+    ]) {
+      assert.equal(materialIds.has(id), true, `${id} should be available in free mix`);
+    }
+  } finally {
+    fs.rmSync(dataDir, { recursive: true, force: true });
+  }
+});
+
 test("model API keys are never persisted locally or remotely", async () => {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "icon-style-config-"));
   let remoteConfig: StoredConfig | undefined;

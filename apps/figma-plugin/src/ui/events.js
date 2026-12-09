@@ -1,4 +1,20 @@
 
+      function openNativeSelectOnFirstPointer(event) {
+        const select = event.target instanceof Element ? event.target.closest("select") : null;
+
+        if (!select || document.activeElement === select || typeof select.showPicker !== "function") {
+          return;
+        }
+
+        try {
+          select.focus({ preventScroll: true });
+          select.showPicker();
+          event.preventDefault();
+        } catch {
+          // Keep the browser's native pointer behavior when showPicker is unavailable.
+        }
+      }
+
       memberLoginForm.addEventListener("submit", (event) => {
         event.preventDefault();
         submitMemberLogin();
@@ -89,7 +105,10 @@
         rememberPointerPosition(event);
         schedulePalettePanelAutoClose();
       });
-      document.addEventListener("pointerdown", rememberPointerPosition, { capture: true });
+      document.addEventListener("pointerdown", (event) => {
+        rememberPointerPosition(event);
+        openNativeSelectOnFirstPointer(event);
+      }, { capture: true });
       document.addEventListener("pointermove", (event) => {
         rememberPointerPosition(event);
         if (!palettePanelDeletePointer) {

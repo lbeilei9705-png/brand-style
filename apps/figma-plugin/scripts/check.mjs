@@ -90,6 +90,8 @@ const requiredUiProtocol = [
   "let configLoadPromise = null",
   "return configLoadPromise",
   "await loadConfig({ force: true })",
+  "openNativeSelectOnFirstPointer(event)",
+  "select.showPicker()",
   "shouldMergeScenarioAgentWithStyle",
   "semanticPlanId: shouldMergeScenarioDraft",
   "isPanelInteractionActive(materialPanel, materialSelectButton)",

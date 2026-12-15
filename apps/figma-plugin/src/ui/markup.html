@@ -32,9 +32,10 @@
                 </div>
               </div>
               <div class="multi-select-wrap">
-                <button id="material-select-button" class="multi-select-button" type="button" title="自由搭配：多选材质">未选择材质</button>
+                <button id="material-select-button" class="multi-select-button" type="button" title="自由搭配：多选材质" aria-controls="material-panel" aria-expanded="false">未选择材质</button>
               </div>
             </div>
+            <div id="selected-materials" role="group" aria-label="已选材质" hidden></div>
             <div id="material-panel" class="multi-select-panel"></div>
           </div>
           <div class="config-section style-set-section">
@@ -87,7 +88,8 @@
           </div>
         </section>
       </section>
-      <nav class="legal-links" aria-label="法律信息">
+      <nav class="legal-links" aria-label="插件工具与法律信息">
+        <button id="update-button" type="button" aria-haspopup="dialog" aria-controls="update-dialog" title="更新 Mac 版开发插件">更新</button>
         <button id="diagnostics-button" type="button" title="默认不含图片、Token 或消息正文；按住 Option/Shift 可附最近消息与当前 Prompt">诊断</button>
         <span id="version-label" title="插件版本"></span>
         <a href="https://brand-style.fintopia-social-media-ads-tools.tech/privacy.html" target="_blank" rel="noreferrer">隐私政策</a>
@@ -99,6 +101,29 @@
       </div>
       <button id="resize-handle" class="resize-handle" type="button" title="拖拽调整窗口大小" aria-label="拖拽调整窗口大小"></button>
     </main>
+    <dialog id="update-dialog" aria-labelledby="update-title">
+      <form method="dialog">
+        <h2 id="update-title">更新插件</h2>
+        <button type="submit" aria-label="关闭更新窗口">×</button>
+      </form>
+      <p>在 Mac 桌面打开 <strong>BrandStyleFigmaPlugin</strong> 文件夹，双击下面的更新工具。</p>
+      <strong class="update-filename">品牌Figma插件.command</strong>
+      <p>看到「更新完成」后，关闭并重新打开插件，无需重新导入。</p>
+      <details>
+        <summary>找不到安装文件夹？</summary>
+        <p>复制路径，在访达按 ⇧⌘G，粘贴后回车。旧版用户可试第二条路径。</p>
+        <div class="update-location">
+          <input readonly aria-label="桌面安装路径" value="~/Desktop/BrandStyleFigmaPlugin" />
+          <button type="button">复制</button>
+        </div>
+        <div class="update-location">
+          <input readonly aria-label="旧版安装路径" value="~/BrandStyleFigmaPlugin" />
+          <button type="button">复制</button>
+        </div>
+      </details>
+      <a download="品牌Figma插件.command.zip" href="data:application/zip;base64,__UPDATER_ZIP__">下载更新工具（ZIP）</a>
+      <small>已有工具可直接使用。重新下载后请先解压，再双击运行。</small>
+    </dialog>
     <section id="member-login-overlay" class="member-login-overlay" aria-label="成员登录">
       <div class="member-login-card">
         <div class="member-login-mark" aria-hidden="true">B</div>

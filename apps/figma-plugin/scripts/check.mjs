@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { readdir, readFile } from "node:fs/promises";
 import { dirname, extname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { unzipSync } from "fflate";
 
 const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const node = process.execPath;
@@ -68,6 +69,22 @@ if (!scriptMatch) {
 }
 new Function(scriptMatch[1]);
 
+const zipLink = ui.match(/download="品牌Figma插件\.command\.zip" href="data:application\/zip;base64,([^"]+)"/);
+if (!zipLink) throw new Error("Plugin updater download is missing.");
+const updaterName = "品牌Figma插件.command";
+const updater = await readFile(resolve(appRoot, "../..", updaterName));
+const files = unzipSync(Buffer.from(zipLink[1], "base64"), {
+  filter: (file) => {
+    if (file.name !== updaterName || (file.attrs >>> 16) !== 0o100755) {
+      throw new Error("Updater must contain only the executable macOS script.");
+    }
+    return true;
+  },
+});
+if (!files[updaterName] || !updater.equals(files[updaterName])) {
+  throw new Error("Bundled updater does not match the project script.");
+}
+
 const requiredUiProtocol = [
   "const pluginBuild = Object.freeze",
   'const telemetrySessionStorageKey = "brand-style-client-session-id"',
@@ -76,6 +93,8 @@ const requiredUiProtocol = [
   '"x-client-version": pluginBuild.version',
   "initializeVersionCompatibility()",
   "minimumClientVersion",
+  'id="update-button"',
+  "updateDialog.showModal()",
   'response.headers.get("x-request-id")',
   'fetch(`${apiBase}${telemetryEndpoint}`',
   'Authorization: `Bearer ${memberSessionToken}`',
@@ -101,7 +120,9 @@ const requiredUiProtocol = [
   "enhanced-select-panel",
   "shouldMergeScenarioAgentWithStyle",
   "semanticPlanId: shouldMergeScenarioDraft",
-  "isPanelInteractionActive(materialPanel, materialSelectButton)",
+  'id="selected-materials"',
+  "renderSelectedMaterials()",
+  ".selected-material-remove",
   "isPanelInteractionActive(paletteInlineEditor, paletteSelectWrap)",
   "addGeneratedResultAsReference",
   "add-reference-result-button",
@@ -119,6 +140,9 @@ if (ui.includes('onclick="submitMemberLogin') || ui.includes('onsubmit="submitMe
 }
 if (ui.includes('addEventListener("focus", loadConfig)')) {
   throw new Error("Config reload must not rebuild a select while its first-click interaction is active.");
+}
+if (ui.includes('materialSelectButton.addEventListener("mouseenter"')) {
+  throw new Error("Hovering the material button must not open the material library.");
 }
 
 const stateIndex = ui.indexOf('const apiBase = "');

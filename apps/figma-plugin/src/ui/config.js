@@ -136,8 +136,8 @@
           shapeArchitectureId = shapeArchitectureSelect.value;
           refreshCustomSelects();
           renderPaletteInlineEditor();
+          selectedMaterials.replaceChildren();
           renderMaterialPanel();
-          updateRunState();
           trackEvent("config_load_success", {
             modelCount: modelSelect.options.length,
             styleCount: agentSelect.options.length,

@@ -5,15 +5,13 @@
         setTimeout(scrollComposerActionsIntoView, 600);
       }
 
-      function updateMaterialButton() {
-        if (!materialPresetIds.length) {
-          materialSelectButton.textContent = "未选择材质";
-          return;
+      function setMaterialPanelOpen(open) {
+        if (open) {
+          closeCustomSelects();
+          closePalettePanel();
         }
-
-        materialSelectButton.textContent = materialPresetIds.length === 1
-          ? materials.find((item) => item.id === materialPresetIds[0])?.name || "材质 1"
-          : `材质 ${materialPresetIds.length}`;
+        materialPanel.classList.toggle("open", open);
+        materialSelectButton.setAttribute("aria-expanded", String(open));
       }
 
       function rememberPointerPosition(event) {
@@ -38,35 +36,6 @@
           || isPointerInside(trigger);
       }
 
-      function cancelMaterialPanelAutoClose() {
-        if (materialPanelCloseTimer) {
-          clearTimeout(materialPanelCloseTimer);
-          materialPanelCloseTimer = null;
-        }
-      }
-
-      function scheduleMaterialPanelAutoClose() {
-        cancelMaterialPanelAutoClose();
-        materialPanelCloseTimer = setTimeout(() => {
-          if (isPanelInteractionActive(materialPanel, materialSelectButton)) {
-            materialPanelCloseTimer = null;
-            return;
-          }
-          materialPanel.classList.remove("open");
-          materialPanelCloseTimer = null;
-        }, 220);
-      }
-
-      function openMaterialPanel() {
-        if (!materialPresetIds.length) {
-          return;
-        }
-
-        cancelMaterialPanelAutoClose();
-        closePalettePanel();
-        materialPanel.classList.add("open");
-      }
-
       function cancelPalettePanelAutoClose() {
         if (palettePanelCloseTimer) {
           clearTimeout(palettePanelCloseTimer);
@@ -80,7 +49,7 @@
         }
 
         cancelPalettePanelAutoClose();
-        materialPanel.classList.remove("open");
+        setMaterialPanelOpen(false);
         paletteInlineEditor.classList.add("open");
       }
 
@@ -258,6 +227,41 @@
         };
       }
 
+      function createMaterialPreview(material) {
+        const preview = document.createElement("span");
+        preview.className = "material-preview";
+        const showFallback = () => {
+          const fallback = document.createElement("span");
+          fallback.className = "material-preview-fallback";
+          fallback.style.setProperty("--material-preview-color", material.previewColor || "#d7dce2");
+          preview.replaceChildren(fallback);
+        };
+        const url = resolveMaterialPreviewUrl(material.previewImageUrl);
+        if (url) {
+          const image = document.createElement("img");
+          image.alt = "";
+          image.loading = "lazy";
+          image.addEventListener("error", showFallback, { once: true });
+          image.src = url;
+          preview.appendChild(image);
+        } else {
+          showFallback();
+        }
+        return preview;
+      }
+
+      function syncMaterialSelection() {
+        const count = materialPresetIds.length;
+        materialSelectButton.textContent = count ? `已选 ${count} 项` : "未选择材质";
+        materialPanel.querySelector(".multi-select-clear-button").disabled = !count;
+        for (const checkbox of materialPanel.querySelectorAll('input[type="checkbox"]')) {
+          checkbox.checked = materialPresetIds.includes(checkbox.value);
+          checkbox.closest(".material-option").classList.toggle("selected", checkbox.checked);
+        }
+        renderSelectedMaterials();
+        updateRunState();
+      }
+
       function renderMaterialPanel() {
         materialPanel.innerHTML = "";
         const header = document.createElement("div");
@@ -266,65 +270,34 @@
         clearButton.className = "multi-select-clear-button";
         clearButton.type = "button";
         clearButton.textContent = "取消全部勾选";
-        clearButton.disabled = !materialPresetIds.length;
         clearButton.addEventListener("click", (event) => {
           event.stopPropagation();
           materialPresetIds = [];
-          renderMaterialPanel();
-          updateRunState();
+          syncMaterialSelection();
         });
         header.appendChild(clearButton);
         materialPanel.appendChild(header);
 
         for (const material of materials) {
           const label = document.createElement("label");
-          const isSelected = materialPresetIds.includes(material.id);
-          label.className = `material-option${isSelected ? " selected" : ""}`;
+          label.className = "material-option";
           label.title = material.prompt || material.name;
           const checkbox = document.createElement("input");
           checkbox.type = "checkbox";
           checkbox.value = material.id;
-          checkbox.checked = isSelected;
           checkbox.addEventListener("change", () => {
             materialPresetIds = checkbox.checked
               ? [...materialPresetIds, material.id]
               : materialPresetIds.filter((id) => id !== material.id);
-            label.classList.toggle("selected", checkbox.checked);
-            clearButton.disabled = !materialPresetIds.length;
-            updateMaterialButton();
-            updateRunState();
+            syncMaterialSelection();
           });
-          const preview = document.createElement("div");
-          const previewImageUrl = resolveMaterialPreviewUrl(material.previewImageUrl);
-          preview.className = "material-preview";
-
-          if (previewImageUrl) {
-            const image = document.createElement("img");
-            image.src = previewImageUrl;
-            image.alt = material.name;
-            image.loading = "lazy";
-            image.addEventListener("error", () => {
-              preview.innerHTML = "";
-              const fallback = document.createElement("span");
-              fallback.className = "material-preview-fallback";
-              fallback.style.setProperty("--material-preview-color", material.previewColor || "#d7dce2");
-              preview.appendChild(fallback);
-            });
-            preview.appendChild(image);
-          } else {
-            const fallback = document.createElement("span");
-            fallback.className = "material-preview-fallback";
-            fallback.style.setProperty("--material-preview-color", material.previewColor || "#d7dce2");
-            preview.appendChild(fallback);
-          }
-
           const text = document.createElement("span");
           text.textContent = material.name;
-          label.append(checkbox, preview, text);
+          label.append(checkbox, createMaterialPreview(material), text);
           materialPanel.appendChild(label);
         }
 
-        updateMaterialButton();
+        syncMaterialSelection();
       }
 
       function clearSelectionsAfterGeneration() {
@@ -349,7 +322,7 @@
         colorPaletteSelect.value = "";
         shapeArchitectureSelect.value = "";
         refreshCustomSelects();
-        materialPanel.classList.remove("open");
+        setMaterialPanelOpen(false);
         closePalettePanel();
         renderPaletteInlineEditor({ resetColors: true });
         renderMaterialPanel();

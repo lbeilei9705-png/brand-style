@@ -70,7 +70,7 @@
           button.addEventListener("click", (event) => {
             event.stopPropagation();
             const shouldOpen = !panel.classList.contains("open");
-            materialPanel.classList.remove("open");
+            setMaterialPanelOpen(false);
             closePalettePanel();
             closeCustomSelects(shouldOpen ? id : "");
             panel.classList.toggle("open", shouldOpen);

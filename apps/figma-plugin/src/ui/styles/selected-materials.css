@@ -1,0 +1,84 @@
+      #selected-materials:not([hidden]) {
+        --tile-size: 54px;
+        --tile-gap: 10px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, var(--tile-size)));
+        grid-auto-rows: var(--tile-size);
+        gap: var(--tile-gap);
+        min-width: 0;
+        max-height: calc(2 * var(--tile-size) + var(--tile-gap) + 10px);
+        padding: 6px 6px 4px 4px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+      }
+
+      .selected-material {
+        position: relative;
+        min-width: 0;
+        align-self: center;
+      }
+
+      .selected-material-view {
+        display: block;
+        width: 100%;
+        border: 0;
+        border-radius: 12px;
+        padding: 0;
+        background: transparent;
+      }
+
+      .selected-material-view .material-preview {
+        border-radius: inherit;
+      }
+
+      .selected-material-view:hover,
+      #selected-materials button:focus-visible {
+        outline: 2px solid #377dff;
+        outline-offset: 1px;
+      }
+
+      .selected-material-remove {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        display: grid;
+        place-items: center;
+        width: 20px;
+        height: 20px;
+        border: 1px solid var(--plugin-card-border);
+        border-radius: 50%;
+        padding: 0;
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.11);
+        color: #636366;
+        font: 500 15px/1 system-ui, sans-serif;
+      }
+
+      .selected-material-remove:hover:not(:disabled) {
+        background: #f2f2f7;
+        color: var(--plugin-text);
+      }
+
+      .material-zoom {
+        position: fixed;
+        z-index: 90;
+        pointer-events: none;
+        width: min(146px, calc(100vw - 12px));
+        display: grid;
+        gap: 6px;
+        padding: 7px;
+        border: 1px solid var(--plugin-card-border);
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+        color: var(--plugin-text);
+        text-align: center;
+        font-size: 11px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+
+      .material-zoom .material-preview {
+        border-radius: 10px;
+      }

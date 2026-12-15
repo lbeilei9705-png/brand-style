@@ -54,23 +54,23 @@
 
       agentSelect.addEventListener("change", updateRunState);
       materialSelectButton.addEventListener("click", async () => {
-        await loadConfig();
-        closeCustomSelects();
-        cancelMaterialPanelAutoClose();
-        closePalettePanel();
-        materialPanel.classList.toggle("open");
-      });
-      materialSelectButton.addEventListener("mouseenter", openMaterialPanel);
-      materialSelectButton.addEventListener("mouseleave", (event) => {
-        rememberPointerPosition(event);
-        if (materialPanel.classList.contains("open")) {
-          scheduleMaterialPanelAutoClose();
+        if (!hasLoadedConfig) {
+          try {
+            await loadConfig();
+          } catch (error) {
+            addMessage("system", getReadableError(error));
+            return;
+          }
         }
+        setMaterialPanelOpen(!materialPanel.classList.contains("open"));
       });
-      materialPanel.addEventListener("mouseenter", cancelMaterialPanelAutoClose);
-      materialPanel.addEventListener("mouseleave", (event) => {
-        rememberPointerPosition(event);
-        scheduleMaterialPanelAutoClose();
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        hideMaterialZoom();
+        if (materialPanel.classList.contains("open")) {
+          setMaterialPanelOpen(false);
+          materialSelectButton.focus({ preventScroll: true });
+        }
       });
       colorPaletteSelect.addEventListener("focus", openPalettePanel);
       paletteSelectWrap.addEventListener("mouseenter", () => {
@@ -140,8 +140,9 @@
         shapeArchitectureId = shapeArchitectureSelect.value;
       });
       document.addEventListener("click", (event) => {
-        if (!materialPanel.contains(event.target) && event.target !== materialSelectButton) {
-          materialPanel.classList.remove("open");
+        if (!materialPanel.contains(event.target) && event.target !== materialSelectButton
+          && !event.composedPath().includes(selectedMaterials)) {
+          setMaterialPanelOpen(false);
         }
 
         if (!paletteInlineEditor.contains(event.target) && event.target !== colorPaletteSelect) {

@@ -1913,6 +1913,90 @@
         width: 100%;
         min-width: 0;
       }
+      #selected-materials:not([hidden]) {
+        --tile-size: 54px;
+        --tile-gap: 10px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, var(--tile-size)));
+        grid-auto-rows: var(--tile-size);
+        gap: var(--tile-gap);
+        min-width: 0;
+        max-height: calc(2 * var(--tile-size) + var(--tile-gap) + 10px);
+        padding: 6px 6px 4px 4px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+      }
+
+      .selected-material {
+        position: relative;
+        min-width: 0;
+        align-self: center;
+      }
+
+      .selected-material-view {
+        display: block;
+        width: 100%;
+        border: 0;
+        border-radius: 12px;
+        padding: 0;
+        background: transparent;
+      }
+
+      .selected-material-view .material-preview {
+        border-radius: inherit;
+      }
+
+      .selected-material-view:hover,
+      #selected-materials button:focus-visible {
+        outline: 2px solid #377dff;
+        outline-offset: 1px;
+      }
+
+      .selected-material-remove {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        display: grid;
+        place-items: center;
+        width: 20px;
+        height: 20px;
+        border: 1px solid var(--plugin-card-border);
+        border-radius: 50%;
+        padding: 0;
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.11);
+        color: #636366;
+        font: 500 15px/1 system-ui, sans-serif;
+      }
+
+      .selected-material-remove:hover:not(:disabled) {
+        background: #f2f2f7;
+        color: var(--plugin-text);
+      }
+
+      .material-zoom {
+        position: fixed;
+        z-index: 90;
+        pointer-events: none;
+        width: min(146px, calc(100vw - 12px));
+        display: grid;
+        gap: 6px;
+        padding: 7px;
+        border: 1px solid var(--plugin-card-border);
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+        color: var(--plugin-text);
+        text-align: center;
+        font-size: 11px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+
+      .material-zoom .material-preview {
+        border-radius: 10px;
+      }
       .legal-links button {
         min-height: 0;
         border: 0;
@@ -2132,9 +2216,106 @@
         text-decoration: none;
       }
 
-      .legal-links a:hover {
+      .legal-links a:hover,
+      .legal-links button:hover:not(:disabled) {
+        background: transparent;
         color: #1d1d1f;
         text-decoration: underline;
+      }
+
+      .legal-links button:focus-visible,
+      #update-dialog button:focus-visible {
+        outline: 2px solid #6b7280;
+        outline-offset: 2px;
+      }
+
+      #update-dialog {
+        width: min(340px, calc(100% - 24px));
+        padding: 18px;
+        border: none;
+        border-radius: 18px;
+        background: var(--surface);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+        color: var(--text);
+        font-size: 12px;
+        line-height: 1.6;
+      }
+
+      #update-dialog::backdrop {
+        background: rgba(20, 20, 24, 0.32);
+      }
+
+      #update-dialog form,
+      .update-location {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+
+      #update-dialog h2 {
+        margin: 0;
+        font-size: 16px;
+      }
+
+      #update-dialog button {
+        border: 0;
+        border-radius: 14px;
+        background: var(--surface-soft);
+        min-height: 26px;
+        font-size: 10px;
+      }
+
+      #update-dialog form button {
+        width: 26px;
+        font-size: 16px;
+      }
+
+      .update-filename {
+        display: block;
+        padding: 8px;
+        border-radius: 10px;
+        background: var(--surface-soft);
+        text-align: center;
+      }
+
+      #update-dialog details {
+        margin-bottom: 14px;
+        font-size: 11px;
+      }
+
+      #update-dialog summary {
+        cursor: pointer;
+      }
+
+      .update-location {
+        margin-top: 6px;
+      }
+
+      .update-location input {
+        min-width: 0;
+        flex: 1;
+        padding: 5px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-size: 10px;
+      }
+
+      #update-dialog a {
+        display: block;
+        padding: 8px;
+        border-radius: 18px;
+        background: var(--accent);
+        color: white;
+        text-align: center;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      #update-dialog small {
+        display: block;
+        margin-top: 8px;
+        color: var(--muted);
       }
 
       .member-session-summary {
@@ -2301,9 +2482,10 @@
                 </div>
               </div>
               <div class="multi-select-wrap">
-                <button id="material-select-button" class="multi-select-button" type="button" title="自由搭配：多选材质">未选择材质</button>
+                <button id="material-select-button" class="multi-select-button" type="button" title="自由搭配：多选材质" aria-controls="material-panel" aria-expanded="false">未选择材质</button>
               </div>
             </div>
+            <div id="selected-materials" role="group" aria-label="已选材质" hidden></div>
             <div id="material-panel" class="multi-select-panel"></div>
           </div>
           <div class="config-section style-set-section">
@@ -2356,7 +2538,8 @@
           </div>
         </section>
       </section>
-      <nav class="legal-links" aria-label="法律信息">
+      <nav class="legal-links" aria-label="插件工具与法律信息">
+        <button id="update-button" type="button" aria-haspopup="dialog" aria-controls="update-dialog" title="更新 Mac 版开发插件">更新</button>
         <button id="diagnostics-button" type="button" title="默认不含图片、Token 或消息正文；按住 Option/Shift 可附最近消息与当前 Prompt">诊断</button>
         <span id="version-label" title="插件版本"></span>
         <a href="https://brand-style.fintopia-social-media-ads-tools.tech/privacy.html" target="_blank" rel="noreferrer">隐私政策</a>
@@ -2368,6 +2551,29 @@
       </div>
       <button id="resize-handle" class="resize-handle" type="button" title="拖拽调整窗口大小" aria-label="拖拽调整窗口大小"></button>
     </main>
+    <dialog id="update-dialog" aria-labelledby="update-title">
+      <form method="dialog">
+        <h2 id="update-title">更新插件</h2>
+        <button type="submit" aria-label="关闭更新窗口">×</button>
+      </form>
+      <p>在 Mac 桌面打开 <strong>BrandStyleFigmaPlugin</strong> 文件夹，双击下面的更新工具。</p>
+      <strong class="update-filename">品牌Figma插件.command</strong>
+      <p>看到「更新完成」后，关闭并重新打开插件，无需重新导入。</p>
+      <details>
+        <summary>找不到安装文件夹？</summary>
+        <p>复制路径，在访达按 ⇧⌘G，粘贴后回车。旧版用户可试第二条路径。</p>
+        <div class="update-location">
+          <input readonly aria-label="桌面安装路径" value="~/Desktop/BrandStyleFigmaPlugin" />
+          <button type="button">复制</button>
+        </div>
+        <div class="update-location">
+          <input readonly aria-label="旧版安装路径" value="~/BrandStyleFigmaPlugin" />
+          <button type="button">复制</button>
+        </div>
+      </details>
+      <a download="品牌Figma插件.command.zip" href="data:application/zip;base64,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">下载更新工具（ZIP）</a>
+      <small>已有工具可直接使用。重新下载后请先解压，再双击运行。</small>
+    </dialog>
     <section id="member-login-overlay" class="member-login-overlay" aria-label="成员登录">
       <div class="member-login-card">
         <div class="member-login-mark" aria-hidden="true">B</div>
@@ -2385,7 +2591,7 @@
       </div>
     </section>
 
-    <script>const pluginBuild = Object.freeze({"version":"1.0.0","commit":"d464116"});
+    <script>const pluginBuild = Object.freeze({"version":"1.0.0","commit":"188c76c"});
       const apiBase = "https://brand-style.fintopia-social-media-ads-tools.tech";
       const defaultModelId = "nano-banana-pro";
       const modelSelect = document.querySelector("#model-select");
@@ -2394,6 +2600,7 @@
       const resolutionSelect = document.querySelector("#resolution-select");
       const batchSizeSelect = document.querySelector("#batch-size-select");
       const materialSelectButton = document.querySelector("#material-select-button");
+      const selectedMaterials = document.querySelector("#selected-materials");
       const materialPanel = document.querySelector("#material-panel");
       const paletteSelectWrap = document.querySelector(".palette-select-wrap");
       const colorPaletteSelect = document.querySelector("#color-palette-select");
@@ -2451,7 +2658,6 @@
       const activeGenerations = new Map();
       const maxParallelGenerations = 3;
       let isCollapsed = false;
-      let materialPanelCloseTimer = null;
       let palettePanelCloseTimer = null;
       let palettePanelDeletePointer = null;
       let latestPointerPosition = null;
@@ -2953,6 +3159,29 @@
         const data = await response.json();
         memberSession = data.session;
         renderMemberSession();
+      }
+
+      const updateDialog = document.querySelector("#update-dialog");
+      document.querySelector("#update-button").addEventListener("click", () => {
+        updateDialog.querySelector("details").open = false;
+        updateDialog.showModal();
+      });
+
+      for (const locationRow of updateDialog.querySelectorAll(".update-location")) {
+        const input = locationRow.querySelector("input");
+        const button = locationRow.querySelector("button");
+        button.addEventListener("click", () => {
+          input.focus();
+          input.select();
+          let copied = false;
+          try {
+            copied = document.execCommand("copy");
+          } catch {
+            // The path stays selected for manual copying in restricted plugin frames.
+          }
+          button.textContent = copied ? "已复制" : "请按 ⌘C";
+          window.setTimeout(() => { button.textContent = "复制"; }, 2000);
+        });
       }
 
       function compareVersions(left, right) {
@@ -3685,15 +3914,13 @@
         setTimeout(scrollComposerActionsIntoView, 600);
       }
 
-      function updateMaterialButton() {
-        if (!materialPresetIds.length) {
-          materialSelectButton.textContent = "未选择材质";
-          return;
+      function setMaterialPanelOpen(open) {
+        if (open) {
+          closeCustomSelects();
+          closePalettePanel();
         }
-
-        materialSelectButton.textContent = materialPresetIds.length === 1
-          ? materials.find((item) => item.id === materialPresetIds[0])?.name || "材质 1"
-          : `材质 ${materialPresetIds.length}`;
+        materialPanel.classList.toggle("open", open);
+        materialSelectButton.setAttribute("aria-expanded", String(open));
       }
 
       function rememberPointerPosition(event) {
@@ -3718,35 +3945,6 @@
           || isPointerInside(trigger);
       }
 
-      function cancelMaterialPanelAutoClose() {
-        if (materialPanelCloseTimer) {
-          clearTimeout(materialPanelCloseTimer);
-          materialPanelCloseTimer = null;
-        }
-      }
-
-      function scheduleMaterialPanelAutoClose() {
-        cancelMaterialPanelAutoClose();
-        materialPanelCloseTimer = setTimeout(() => {
-          if (isPanelInteractionActive(materialPanel, materialSelectButton)) {
-            materialPanelCloseTimer = null;
-            return;
-          }
-          materialPanel.classList.remove("open");
-          materialPanelCloseTimer = null;
-        }, 220);
-      }
-
-      function openMaterialPanel() {
-        if (!materialPresetIds.length) {
-          return;
-        }
-
-        cancelMaterialPanelAutoClose();
-        closePalettePanel();
-        materialPanel.classList.add("open");
-      }
-
       function cancelPalettePanelAutoClose() {
         if (palettePanelCloseTimer) {
           clearTimeout(palettePanelCloseTimer);
@@ -3760,7 +3958,7 @@
         }
 
         cancelPalettePanelAutoClose();
-        materialPanel.classList.remove("open");
+        setMaterialPanelOpen(false);
         paletteInlineEditor.classList.add("open");
       }
 
@@ -3938,6 +4136,41 @@
         };
       }
 
+      function createMaterialPreview(material) {
+        const preview = document.createElement("span");
+        preview.className = "material-preview";
+        const showFallback = () => {
+          const fallback = document.createElement("span");
+          fallback.className = "material-preview-fallback";
+          fallback.style.setProperty("--material-preview-color", material.previewColor || "#d7dce2");
+          preview.replaceChildren(fallback);
+        };
+        const url = resolveMaterialPreviewUrl(material.previewImageUrl);
+        if (url) {
+          const image = document.createElement("img");
+          image.alt = "";
+          image.loading = "lazy";
+          image.addEventListener("error", showFallback, { once: true });
+          image.src = url;
+          preview.appendChild(image);
+        } else {
+          showFallback();
+        }
+        return preview;
+      }
+
+      function syncMaterialSelection() {
+        const count = materialPresetIds.length;
+        materialSelectButton.textContent = count ? `已选 ${count} 项` : "未选择材质";
+        materialPanel.querySelector(".multi-select-clear-button").disabled = !count;
+        for (const checkbox of materialPanel.querySelectorAll('input[type="checkbox"]')) {
+          checkbox.checked = materialPresetIds.includes(checkbox.value);
+          checkbox.closest(".material-option").classList.toggle("selected", checkbox.checked);
+        }
+        renderSelectedMaterials();
+        updateRunState();
+      }
+
       function renderMaterialPanel() {
         materialPanel.innerHTML = "";
         const header = document.createElement("div");
@@ -3946,65 +4179,34 @@
         clearButton.className = "multi-select-clear-button";
         clearButton.type = "button";
         clearButton.textContent = "取消全部勾选";
-        clearButton.disabled = !materialPresetIds.length;
         clearButton.addEventListener("click", (event) => {
           event.stopPropagation();
           materialPresetIds = [];
-          renderMaterialPanel();
-          updateRunState();
+          syncMaterialSelection();
         });
         header.appendChild(clearButton);
         materialPanel.appendChild(header);
 
         for (const material of materials) {
           const label = document.createElement("label");
-          const isSelected = materialPresetIds.includes(material.id);
-          label.className = `material-option${isSelected ? " selected" : ""}`;
+          label.className = "material-option";
           label.title = material.prompt || material.name;
           const checkbox = document.createElement("input");
           checkbox.type = "checkbox";
           checkbox.value = material.id;
-          checkbox.checked = isSelected;
           checkbox.addEventListener("change", () => {
             materialPresetIds = checkbox.checked
               ? [...materialPresetIds, material.id]
               : materialPresetIds.filter((id) => id !== material.id);
-            label.classList.toggle("selected", checkbox.checked);
-            clearButton.disabled = !materialPresetIds.length;
-            updateMaterialButton();
-            updateRunState();
+            syncMaterialSelection();
           });
-          const preview = document.createElement("div");
-          const previewImageUrl = resolveMaterialPreviewUrl(material.previewImageUrl);
-          preview.className = "material-preview";
-
-          if (previewImageUrl) {
-            const image = document.createElement("img");
-            image.src = previewImageUrl;
-            image.alt = material.name;
-            image.loading = "lazy";
-            image.addEventListener("error", () => {
-              preview.innerHTML = "";
-              const fallback = document.createElement("span");
-              fallback.className = "material-preview-fallback";
-              fallback.style.setProperty("--material-preview-color", material.previewColor || "#d7dce2");
-              preview.appendChild(fallback);
-            });
-            preview.appendChild(image);
-          } else {
-            const fallback = document.createElement("span");
-            fallback.className = "material-preview-fallback";
-            fallback.style.setProperty("--material-preview-color", material.previewColor || "#d7dce2");
-            preview.appendChild(fallback);
-          }
-
           const text = document.createElement("span");
           text.textContent = material.name;
-          label.append(checkbox, preview, text);
+          label.append(checkbox, createMaterialPreview(material), text);
           materialPanel.appendChild(label);
         }
 
-        updateMaterialButton();
+        syncMaterialSelection();
       }
 
       function clearSelectionsAfterGeneration() {
@@ -4029,13 +4231,90 @@
         colorPaletteSelect.value = "";
         shapeArchitectureSelect.value = "";
         refreshCustomSelects();
-        materialPanel.classList.remove("open");
+        setMaterialPanelOpen(false);
         closePalettePanel();
         renderPaletteInlineEditor({ resetColors: true });
         renderMaterialPanel();
         updateRunState();
       }
 
+      const materialZoom = document.createElement("div");
+      materialZoom.className = "material-zoom";
+      materialZoom.setAttribute("aria-hidden", "true");
+
+      function hideMaterialZoom() {
+        materialZoom.remove();
+      }
+
+      function showMaterialZoom(button, material) {
+        materialZoom.replaceChildren(createMaterialPreview(material), material.name);
+        document.body.appendChild(materialZoom);
+        const bounds = button.getBoundingClientRect();
+        const { offsetWidth: width, offsetHeight: height } = materialZoom;
+        const left = bounds.left + (bounds.width - width) / 2;
+        const above = bounds.top - height - 8;
+        materialZoom.style.left = `${Math.max(6, Math.min(left, window.innerWidth - width - 6))}px`;
+        materialZoom.style.top = `${above >= 6 ? above : bounds.bottom + 8}px`;
+      }
+
+      function createSelectedMaterial(material) {
+        const item = document.createElement("div");
+        item.className = "selected-material";
+        item.dataset.materialId = material.id;
+        const view = document.createElement("button");
+        view.type = "button";
+        view.className = "selected-material-view";
+        view.setAttribute("aria-label", `${material.name}，打开材质库`);
+        view.setAttribute("aria-controls", "material-panel");
+        view.appendChild(createMaterialPreview(material));
+        view.addEventListener("mouseenter", () => showMaterialZoom(view, material));
+        view.addEventListener("mouseleave", hideMaterialZoom);
+        view.addEventListener("focus", () => {
+          if (view.matches(":focus-visible")) showMaterialZoom(view, material);
+        });
+        view.addEventListener("blur", hideMaterialZoom);
+        view.addEventListener("click", () => {
+          hideMaterialZoom();
+          setMaterialPanelOpen(true);
+          const checkbox = [...materialPanel.querySelectorAll("input")].find((input) => input.value === material.id);
+          checkbox?.closest(".material-option")?.scrollIntoView({ block: "nearest" });
+        });
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "selected-material-remove";
+        remove.setAttribute("aria-label", `取消选择${material.name}`);
+        remove.textContent = "×";
+        remove.addEventListener("click", (event) => {
+          const neighbor = item.nextElementSibling || item.previousElementSibling;
+          materialPresetIds = materialPresetIds.filter((id) => id !== material.id);
+          syncMaterialSelection();
+          if (event.detail === 0) {
+            (neighbor?.querySelector(".selected-material-remove") || materialSelectButton).focus();
+          }
+        });
+        item.append(view, remove);
+        return item;
+      }
+
+      function renderSelectedMaterials() {
+        hideMaterialZoom();
+        const previous = new Map([...selectedMaterials.children].map((item) => [item.dataset.materialId, item]));
+        const items = [];
+        for (const id of materialPresetIds) {
+          const material = materials.find((entry) => entry.id === id);
+          if (material) items.push(previous.get(id) || createSelectedMaterial(material));
+        }
+        const added = items.length > previous.size;
+        const scrollTop = selectedMaterials.scrollTop;
+        selectedMaterials.hidden = !items.length;
+        selectedMaterials.replaceChildren(...items);
+        selectedMaterials.scrollTop = added ? selectedMaterials.scrollHeight : scrollTop;
+      }
+
+      document.addEventListener("scroll", hideMaterialZoom, true);
+      window.addEventListener("resize", hideMaterialZoom);
+      window.addEventListener("blur", hideMaterialZoom);
 
       const customSelectIds = [
         "shape-architecture-select",
@@ -4108,7 +4387,7 @@
           button.addEventListener("click", (event) => {
             event.stopPropagation();
             const shouldOpen = !panel.classList.contains("open");
-            materialPanel.classList.remove("open");
+            setMaterialPanelOpen(false);
             closePalettePanel();
             closeCustomSelects(shouldOpen ? id : "");
             panel.classList.toggle("open", shouldOpen);
@@ -4708,8 +4987,8 @@
           shapeArchitectureId = shapeArchitectureSelect.value;
           refreshCustomSelects();
           renderPaletteInlineEditor();
+          selectedMaterials.replaceChildren();
           renderMaterialPanel();
-          updateRunState();
           trackEvent("config_load_success", {
             modelCount: modelSelect.options.length,
             styleCount: agentSelect.options.length,
@@ -5336,23 +5615,23 @@
 
       agentSelect.addEventListener("change", updateRunState);
       materialSelectButton.addEventListener("click", async () => {
-        await loadConfig();
-        closeCustomSelects();
-        cancelMaterialPanelAutoClose();
-        closePalettePanel();
-        materialPanel.classList.toggle("open");
-      });
-      materialSelectButton.addEventListener("mouseenter", openMaterialPanel);
-      materialSelectButton.addEventListener("mouseleave", (event) => {
-        rememberPointerPosition(event);
-        if (materialPanel.classList.contains("open")) {
-          scheduleMaterialPanelAutoClose();
+        if (!hasLoadedConfig) {
+          try {
+            await loadConfig();
+          } catch (error) {
+            addMessage("system", getReadableError(error));
+            return;
+          }
         }
+        setMaterialPanelOpen(!materialPanel.classList.contains("open"));
       });
-      materialPanel.addEventListener("mouseenter", cancelMaterialPanelAutoClose);
-      materialPanel.addEventListener("mouseleave", (event) => {
-        rememberPointerPosition(event);
-        scheduleMaterialPanelAutoClose();
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        hideMaterialZoom();
+        if (materialPanel.classList.contains("open")) {
+          setMaterialPanelOpen(false);
+          materialSelectButton.focus({ preventScroll: true });
+        }
       });
       colorPaletteSelect.addEventListener("focus", openPalettePanel);
       paletteSelectWrap.addEventListener("mouseenter", () => {
@@ -5422,8 +5701,9 @@
         shapeArchitectureId = shapeArchitectureSelect.value;
       });
       document.addEventListener("click", (event) => {
-        if (!materialPanel.contains(event.target) && event.target !== materialSelectButton) {
-          materialPanel.classList.remove("open");
+        if (!materialPanel.contains(event.target) && event.target !== materialSelectButton
+          && !event.composedPath().includes(selectedMaterials)) {
+          setMaterialPanelOpen(false);
         }
 
         if (!paletteInlineEditor.contains(event.target) && event.target !== colorPaletteSelect) {

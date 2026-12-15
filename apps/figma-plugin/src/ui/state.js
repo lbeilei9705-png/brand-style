@@ -7,6 +7,7 @@
       const resolutionSelect = document.querySelector("#resolution-select");
       const batchSizeSelect = document.querySelector("#batch-size-select");
       const materialSelectButton = document.querySelector("#material-select-button");
+      const selectedMaterials = document.querySelector("#selected-materials");
       const materialPanel = document.querySelector("#material-panel");
       const paletteSelectWrap = document.querySelector(".palette-select-wrap");
       const colorPaletteSelect = document.querySelector("#color-palette-select");
@@ -64,7 +65,6 @@
       const activeGenerations = new Map();
       const maxParallelGenerations = 3;
       let isCollapsed = false;
-      let materialPanelCloseTimer = null;
       let palettePanelCloseTimer = null;
       let palettePanelDeletePointer = null;
       let latestPointerPosition = null;

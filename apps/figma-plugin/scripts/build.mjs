@@ -2,6 +2,7 @@ import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { zipSync } from "fflate";
 
 const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const packageJson = JSON.parse(await readFile(resolve(appRoot, "package.json"), "utf8"));
@@ -32,6 +33,7 @@ const uiParts = [
   "src/ui/styles/components.css",
   "src/ui/styles/composer.css",
   "src/ui/styles/custom-select.css",
+  "src/ui/styles/selected-materials.css",
   "src/ui/styles/responsive.css",
   "src/ui/markup.html",
   "src/ui/state.js",
@@ -41,6 +43,7 @@ const uiParts = [
   "src/ui/result.js",
   "src/ui/attachments.js",
   "src/ui/palette-material.js",
+  "src/ui/selected-materials.js",
   "src/ui/custom-select.js",
   "src/ui/scenario.js",
   "src/ui/result-render.js",
@@ -72,10 +75,18 @@ async function writeGenerated(path, content) {
   await rename(temporary, destination);
 }
 
-const [uiSources, controllerSources] = await Promise.all([
+const updaterName = "品牌Figma插件.command";
+const [uiSources, controllerSources, updater] = await Promise.all([
   readParts(uiParts),
   readParts(controllerParts),
+  readFile(resolve(appRoot, "../..", updaterName)),
 ]);
+// Preserve the executable bit on macOS without using the developer's local file mode or timestamps.
+const updaterZip = zipSync({
+  [updaterName]: [updater, { os: 3, attrs: 0o100755 * 65536, mtime: new Date(2020, 0, 1) }],
+});
+const markupIndex = uiParts.indexOf("src/ui/markup.html");
+uiSources[markupIndex] = uiSources[markupIndex].replace("__UPDATER_ZIP__", Buffer.from(updaterZip).toString("base64"));
 const stateIndex = uiParts.indexOf("src/ui/state.js");
 if (stateIndex < 0 || !uiSources[stateIndex].includes("<script>")) {
   throw new Error("UI state script anchor was not found.");

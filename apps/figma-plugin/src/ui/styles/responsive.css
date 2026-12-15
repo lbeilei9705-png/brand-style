@@ -217,9 +217,106 @@
         text-decoration: none;
       }
 
-      .legal-links a:hover {
+      .legal-links a:hover,
+      .legal-links button:hover:not(:disabled) {
+        background: transparent;
         color: #1d1d1f;
         text-decoration: underline;
+      }
+
+      .legal-links button:focus-visible,
+      #update-dialog button:focus-visible {
+        outline: 2px solid #6b7280;
+        outline-offset: 2px;
+      }
+
+      #update-dialog {
+        width: min(340px, calc(100% - 24px));
+        padding: 18px;
+        border: none;
+        border-radius: 18px;
+        background: var(--surface);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+        color: var(--text);
+        font-size: 12px;
+        line-height: 1.6;
+      }
+
+      #update-dialog::backdrop {
+        background: rgba(20, 20, 24, 0.32);
+      }
+
+      #update-dialog form,
+      .update-location {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+
+      #update-dialog h2 {
+        margin: 0;
+        font-size: 16px;
+      }
+
+      #update-dialog button {
+        border: 0;
+        border-radius: 14px;
+        background: var(--surface-soft);
+        min-height: 26px;
+        font-size: 10px;
+      }
+
+      #update-dialog form button {
+        width: 26px;
+        font-size: 16px;
+      }
+
+      .update-filename {
+        display: block;
+        padding: 8px;
+        border-radius: 10px;
+        background: var(--surface-soft);
+        text-align: center;
+      }
+
+      #update-dialog details {
+        margin-bottom: 14px;
+        font-size: 11px;
+      }
+
+      #update-dialog summary {
+        cursor: pointer;
+      }
+
+      .update-location {
+        margin-top: 6px;
+      }
+
+      .update-location input {
+        min-width: 0;
+        flex: 1;
+        padding: 5px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-size: 10px;
+      }
+
+      #update-dialog a {
+        display: block;
+        padding: 8px;
+        border-radius: 18px;
+        background: var(--accent);
+        color: white;
+        text-align: center;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      #update-dialog small {
+        display: block;
+        margin-top: 8px;
+        color: var(--muted);
       }
 
       .member-session-summary {

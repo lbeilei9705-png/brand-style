@@ -39,7 +39,7 @@ const memberDailyLimit = Math.max(
 );
 const maxParallelGenerations = Math.max(1, Number(process.env.BRAND_STYLE_MAX_PARALLEL_GENERATIONS || 3));
 const maxInMemoryTasks = Math.max(1, Number(process.env.BRAND_STYLE_MAX_IN_MEMORY_TASKS || 12));
-const dataDir = path.resolve(projectRoot, process.env.BRAND_STYLE_DATA_DIR || "data");
+const dataDir = path.resolve(projectRoot, process.env.CREATIVEHUB_PLUGIN_DATA_DIR || process.env.BRAND_STYLE_DATA_DIR || "data");
 appConfig.telemetry.localDir = path.resolve(projectRoot, appConfig.telemetry.localDir);
 const telemetry = createTelemetryService(appConfig.telemetry);
 const remoteConfigStore = appConfig.supabase

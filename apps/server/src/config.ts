@@ -93,7 +93,7 @@ export function getAppConfig(): AppConfig {
     imageProvider,
     fintopia: {
       apiUrl: process.env.FINTOPIA_API_URL || "",
-      apiKey: process.env.FINTOPIA_API_KEY || "",
+      apiKey: process.env.FINTOPIA_API_KEY || process.env.CREATIVEHUB_AI_KEY || "",
       model: process.env.FINTOPIA_IMAGE_MODEL || "gpt-image-1.5",
       version: process.env.FINTOPIA_API_VERSION || "",
       apiStyle: (process.env.FINTOPIA_API_STYLE as FintopiaConfig["apiStyle"]) || "azure",

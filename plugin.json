@@ -1,0 +1,30 @@
+{
+  "id": "brand-style",
+  "name": "品牌风格 · Brand Style",
+  "shortLabel": "品牌风格",
+  "version": "1.5.0",
+  "author": "Brand Design Team",
+  "category": "brand",
+  "description": "3D 图标与品牌视觉生成引擎：融合品牌预设、63 种材质球、配色方案、形状架构与 /Skill 场景智能体。",
+  "tags": ["3D 图标", "材质球", "品牌预设", "Skill 智能体"],
+  "builtIn": false,
+  "defaultInstalled": false,
+  "defaultPinned": false,
+  "frontend": {
+    "mode": "react-module",
+    "entry": "toolkit:brand-style",
+    "hideHostSecondarySidebar": true
+  },
+  "backend": {
+    "mode": "fastapi-router",
+    "routePrefix": "/api/brand-style",
+    "cwd": ".",
+    "entry": "apps/server/src/index.ts",
+    "healthPath": "/api/health",
+    "env": {
+      "PORT": "{PORT}",
+      "FINTOPIA_API_KEY": "{FINTOPIA_AI_KEY}",
+      "CREATIVEHUB_PLUGIN_DATA_DIR": "{PLUGIN_DATA_DIR}"
+    }
+  }
+}

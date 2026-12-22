@@ -26,7 +26,10 @@ const mockPreviewModel: ModelConfig = {
 const gemini31ProModel: ModelConfig = {
   id: "gemini-3-1-pro", name: "Gemini 3.1 Pro", provider: "fintopia",
   model: "gemini-3.1-pro-preview",
-  apiUrl: process.env.GOOGLE_GEMINI_PROXY_URL || `${(process.env.SUPABASE_URL || "https://zbhvoeakhrvzahmmades.supabase.co").replace(/\/+$/, "")}/functions/v1/gemini-proxy`,
+  apiUrl: process.env.GOOGLE_GEMINI_PROXY_URL
+    || ((process.env.SUPABASE_URL || "").includes(".supabase.co")
+      ? `${(process.env.SUPABASE_URL || "").replace(/\/+$/, "")}/functions/v1/gemini-proxy`
+      : (process.env.CREATIVEHUB_AI_OPENAI_BASE || process.env.FINTOPIA_API_URL || "https://all-in-one-ai.fintopia.tech/openai").replace(/\/+$/, "")),
   apiStyle: "custom", apiPath: "", purpose: "language", quality: "auto", enabled: true,
   createdAt: "2026-07-21T05:28:00.000Z", updatedAt: "2026-07-21T05:28:00.000Z",
 };

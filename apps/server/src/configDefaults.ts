@@ -162,8 +162,14 @@ function getModelApiKey(model: ModelConfig): string | undefined {
 }
 
 function getGoogleGeminiProxyUrl(): string {
-  return process.env.GOOGLE_GEMINI_PROXY_URL
-    || `${(process.env.SUPABASE_URL || "https://zbhvoeakhrvzahmmades.supabase.co").replace(/\/+$/, "")}/functions/v1/gemini-proxy`;
+  if (process.env.GOOGLE_GEMINI_PROXY_URL) {
+    return process.env.GOOGLE_GEMINI_PROXY_URL.replace(/\/+$/, "");
+  }
+  const sbUrl = (process.env.SUPABASE_URL || "").replace(/\/+$/, "");
+  if (sbUrl.includes(".supabase.co")) {
+    return `${sbUrl}/functions/v1/gemini-proxy`;
+  }
+  return (process.env.CREATIVEHUB_AI_OPENAI_BASE || process.env.FINTOPIA_API_URL || "https://all-in-one-ai.fintopia.tech/openai").replace(/\/+$/, "");
 }
 
 function normalizeNanoImageModel(model: ModelConfig): ModelConfig {

@@ -21,10 +21,20 @@ function getCommit() {
   }
 }
 
+const isCreativeHubRuntime = process.env.BRAND_STYLE_RUNTIME === "creativehub";
+let seedPreamble = "";
+if (isCreativeHubRuntime && process.env.BRAND_STYLE_SEED_JSON_PATH) {
+  const seedRaw = JSON.parse(await readFile(resolve(process.env.BRAND_STYLE_SEED_JSON_PATH), "utf8"));
+  if (Array.isArray(seedRaw.models)) {
+    seedRaw.models = seedRaw.models.map(({ apiKey, ...rest }) => rest);
+  }
+  seedPreamble = `\nconst embeddedBrandStyleSeedConfig = ${JSON.stringify(seedRaw)};`;
+}
+
 const buildPreamble = `const pluginBuild = Object.freeze(${JSON.stringify({
   version: packageJson.version || "0.0.0",
   commit: getCommit(),
-})});`;
+})});${seedPreamble}`;
 
 const uiParts = [
   "src/ui/document-start.html",
@@ -52,6 +62,9 @@ const uiParts = [
   "src/ui/window.js",
   "src/ui/auth-events.js",
   "src/ui/events.js",
+  ...(isCreativeHubRuntime
+    ? ["src/ui/creativehub-adapter.js", "src/ui/creativehub-direct-engine.js"]
+    : []),
   "src/ui/bootstrap.js",
 ];
 

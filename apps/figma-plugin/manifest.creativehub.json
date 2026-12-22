@@ -1,0 +1,24 @@
+{
+  "name": "Brand Style",
+  "id": "1663404735445003703",
+  "api": "1.0.0",
+  "main": "dist/code.js",
+  "ui": "dist/ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": [
+      "https://hub-page-web.easycash.id",
+      "https://hub-page-api.easycash.id",
+      "https://aiplatform.googleapis.com",
+      "https://generativelanguage.googleapis.com",
+      "https://all-in-one-ai.fintopia.tech",
+      "https://*.aliyuncs.com"
+    ],
+    "reasoning": "The plugin authenticates with Hub-Page and sends user-requested prompts and selected reference images directly to Google Vertex AI and configured image providers.",
+    "devAllowedDomains": [
+      "http://localhost:18903",
+      "http://localhost:8003"
+    ]
+  }
+}

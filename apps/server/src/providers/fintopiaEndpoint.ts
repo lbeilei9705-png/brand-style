@@ -42,7 +42,7 @@ export interface EndpointAttempt {
   label?: string;
 }
 
-const DEFAULT_GEMINI_PROXY_BASE = "https://zbhvoeakhrvzahmmades.supabase.co/functions/v1/gemini-proxy";
+const DEFAULT_GEMINI_PROXY_BASE = "https://all-in-one-ai.fintopia.tech/openai";
 
 /** Preview image model IDs retired on Vertex; map to GA ids for Google proxy. */
 const GOOGLE_IMAGE_MODEL_ALIASES: Record<string, string> = {
@@ -71,11 +71,11 @@ function resolveGoogleGeminiProxyBase(): string {
 
   const supabaseUrl = (process.env.SUPABASE_URL || "").trim();
 
-  if (supabaseUrl) {
+  if (supabaseUrl.includes(".supabase.co")) {
     return `${trimTrailingSlash(supabaseUrl)}/functions/v1/gemini-proxy`;
   }
 
-  return DEFAULT_GEMINI_PROXY_BASE;
+  return trimTrailingSlash(process.env.CREATIVEHUB_AI_OPENAI_BASE || process.env.FINTOPIA_API_URL || DEFAULT_GEMINI_PROXY_BASE);
 }
 
 function normalizeGoogleImageModelId(model: string): string | undefined {

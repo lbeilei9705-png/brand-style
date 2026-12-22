@@ -8,12 +8,15 @@ function trimTrailingSlash(value: string): string {
 function resolveGoogleGeminiProxyBase(model?: ModelConfig): string {
   const explicit = (model?.apiUrl || process.env.GOOGLE_GEMINI_PROXY_URL || "").trim();
 
-  if (explicit) {
+  if (explicit && !explicit.includes("zbhvoeakhrvzahmmades.supabase.co")) {
     return trimTrailingSlash(explicit);
   }
 
-  const supabaseUrl = (process.env.SUPABASE_URL || "https://zbhvoeakhrvzahmmades.supabase.co").trim();
-  return `${trimTrailingSlash(supabaseUrl)}/functions/v1/gemini-proxy`;
+  const supabaseUrl = (process.env.SUPABASE_URL || "").trim();
+  if (supabaseUrl.includes(".supabase.co")) {
+    return `${trimTrailingSlash(supabaseUrl)}/functions/v1/gemini-proxy`;
+  }
+  return trimTrailingSlash(process.env.CREATIVEHUB_AI_OPENAI_BASE || process.env.FINTOPIA_API_URL || "https://all-in-one-ai.fintopia.tech/openai");
 }
 
 function isGoogleGeminiProxyModel(model: ModelConfig): boolean {
